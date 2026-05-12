@@ -1,0 +1,3338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Complete Video Equipment Guide</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    :root {
+      --bg-dark: #0a0e12;
+      --bg-medium: #0f141a;
+      --bg-light: #18212b;
+      --bg-card: #1e2a36;
+      --accent: #00aaff;
+      --accent-glow: rgba(0, 170, 255, 0.3);
+      --accent-secondary: #00ddaa;
+      --accent-warning: #ffaa00;
+      --accent-danger: #ff4466;
+      --text-light: #e6e6e6;
+      --text-muted: #9aa0a6;
+      --text-dim: #5a6570;
+      --border-color: #22303c;
+      --radius: 10px;
+      --radius-sm: 6px;
+      --shadow: 0 4px 20px rgba(0,0,0,0.4);
+      --transition: all 0.3s ease;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Segoe UI", Roboto, -apple-system, Arial, sans-serif;
+      background: var(--bg-dark);
+      color: var(--text-light);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: var(--bg-dark);
+    }
+    ::-webkit-scrollbar-thumb {
+      background: var(--border-color);
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: var(--accent);
+    }
+
+    /* Header */
+    header {
+      background: linear-gradient(135deg, #001a2e 0%, #003355 50%, #001a2e 100%);
+      border-bottom: 1px solid var(--border-color);
+      padding: 1rem 2rem;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      backdrop-filter: blur(10px);
+    }
+
+    .header-content {
+      max-width: 1400px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .logo i {
+      font-size: 2rem;
+      color: var(--accent);
+      filter: drop-shadow(0 0 10px var(--accent-glow));
+    }
+
+    .logo h1 {
+      font-size: 1.5rem;
+      font-weight: 600;
+      background: linear-gradient(90deg, var(--accent), var(--accent-secondary));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    /* Search */
+    .search-container {
+      position: relative;
+      width: 300px;
+    }
+
+    .search-container input {
+      width: 100%;
+      padding: 0.75rem 1rem 0.75rem 2.75rem;
+      background: var(--bg-light);
+      border: 1px solid var(--border-color);
+      border-radius: 25px;
+      color: var(--text-light);
+      font-size: 0.95rem;
+      transition: var(--transition);
+    }
+
+    .search-container input:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-glow);
+    }
+
+    .search-container i {
+      position: absolute;
+      left: 1rem;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-muted);
+    }
+
+    /* Navigation */
+    .nav-tabs {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .nav-tab {
+      padding: 0.5rem 1rem;
+      background: transparent;
+      border: 1px solid var(--border-color);
+      border-radius: 20px;
+      color: var(--text-muted);
+      cursor: pointer;
+      font-size: 0.85rem;
+      transition: var(--transition);
+    }
+
+    .nav-tab:hover, .nav-tab.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: white;
+    }
+
+    /* Main Layout */
+    .main-wrapper {
+      display: flex;
+      max-width: 1600px;
+      margin: 0 auto;
+      min-height: calc(100vh - 80px);
+    }
+
+    /* Sidebar */
+    .sidebar {
+      width: 280px;
+      background: var(--bg-medium);
+      border-right: 1px solid var(--border-color);
+      padding: 1.5rem;
+      position: sticky;
+      top: 80px;
+      height: calc(100vh - 80px);
+      overflow-y: auto;
+      flex-shrink: 0;
+    }
+
+    .sidebar-section {
+      margin-bottom: 1.5rem;
+    }
+
+    .sidebar-title {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--text-dim);
+      margin-bottom: 0.75rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .sidebar-nav {
+      list-style: none;
+    }
+
+    .sidebar-nav li {
+      margin-bottom: 0.25rem;
+    }
+
+    .sidebar-nav a {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.6rem 0.75rem;
+      color: var(--text-muted);
+      text-decoration: none;
+      border-radius: var(--radius-sm);
+      transition: var(--transition);
+      font-size: 0.9rem;
+    }
+
+    .sidebar-nav a:hover, .sidebar-nav a.active {
+      background: var(--bg-light);
+      color: var(--accent);
+    }
+
+    .sidebar-nav a i {
+      width: 20px;
+      text-align: center;
+    }
+
+    /* Progress Tracker */
+    .progress-tracker {
+      background: var(--bg-light);
+      border-radius: var(--radius);
+      padding: 1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .progress-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.75rem;
+    }
+
+    .progress-header span {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .progress-header strong {
+      color: var(--accent);
+    }
+
+    .progress-bar {
+      height: 6px;
+      background: var(--bg-dark);
+      border-radius: 3px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--accent), var(--accent-secondary));
+      border-radius: 3px;
+      transition: width 0.5s ease;
+    }
+
+    /* Main Content */
+    .main-content {
+      flex: 1;
+      padding: 2rem;
+      max-width: 1000px;
+    }
+
+    /* Quick Stats */
+    .quick-stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1rem;
+      margin-bottom: 2rem;
+    }
+
+    .stat-card {
+      background: var(--bg-light);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius);
+      padding: 1.25rem;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      transition: var(--transition);
+    }
+
+    .stat-card:hover {
+      border-color: var(--accent);
+      transform: translateY(-2px);
+    }
+
+    .stat-icon {
+      width: 50px;
+      height: 50px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-secondary));
+      border-radius: var(--radius);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.25rem;
+      color: white;
+    }
+
+    .stat-info h4 {
+      font-size: 1.5rem;
+      font-weight: 600;
+      color: var(--text-light);
+    }
+
+    .stat-info p {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    /* Sections */
+    .section {
+      background: var(--bg-light);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius);
+      margin-bottom: 1rem;
+      overflow: hidden;
+      transition: var(--transition);
+    }
+
+    .section:hover {
+      border-color: rgba(0, 170, 255, 0.3);
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1.25rem;
+      cursor: pointer;
+      background: var(--bg-light);
+      transition: var(--transition);
+    }
+
+    .section-header:hover {
+      background: var(--bg-card);
+    }
+
+    .section-header-left {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .section-icon {
+      width: 45px;
+      height: 45px;
+      background: linear-gradient(135deg, var(--accent), #0077cc);
+      border-radius: var(--radius);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.25rem;
+      color: white;
+    }
+
+    .section-header h2 {
+      font-size: 1.1rem;
+      font-weight: 600;
+      margin-bottom: 0.25rem;
+    }
+
+    .section-header p {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .section-toggle {
+      width: 30px;
+      height: 30px;
+      background: var(--bg-dark);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: var(--transition);
+    }
+
+    .section-toggle i {
+      transition: transform 0.3s ease;
+      color: var(--accent);
+    }
+
+    .section.open .section-toggle {
+      background: var(--accent);
+    }
+
+    .section.open .section-toggle i {
+      transform: rotate(180deg);
+      color: white;
+    }
+
+    .section-content {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.5s ease;
+    }
+
+    .section.open .section-content {
+      max-height: 5000px;
+    }
+
+    .section-inner {
+      padding: 0 1.25rem 1.25rem;
+    }
+
+    /* Tabs within sections */
+    .inner-tabs {
+      display: flex;
+      gap: 0.5rem;
+      margin-bottom: 1.25rem;
+      border-bottom: 1px solid var(--border-color);
+      padding-bottom: 1rem;
+      overflow-x: auto;
+    }
+
+    .inner-tab {
+      padding: 0.5rem 1rem;
+      background: transparent;
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-sm);
+      color: var(--text-muted);
+      cursor: pointer;
+      font-size: 0.85rem;
+      white-space: nowrap;
+      transition: var(--transition);
+    }
+
+    .inner-tab:hover, .inner-tab.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: white;
+    }
+
+    .tab-content {
+      display: none;
+    }
+
+    .tab-content.active {
+      display: block;
+      animation: fadeIn 0.3s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Equipment Cards */
+    .equipment-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .equipment-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius);
+      padding: 1.25rem;
+      transition: var(--transition);
+    }
+
+    .equipment-card:hover {
+      border-color: var(--accent);
+      transform: translateY(-3px);
+      box-shadow: 0 10px 30px rgba(0, 170, 255, 0.1);
+    }
+
+    .equipment-card h4 {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      color: var(--accent);
+      margin-bottom: 0.75rem;
+      font-size: 1rem;
+    }
+
+    .equipment-card p {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      margin-bottom: 1rem;
+    }
+
+    .equipment-card ul {
+      list-style: none;
+    }
+
+    .equipment-card li {
+      padding: 0.35rem 0;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      display: flex;
+      align-items: flex-start;
+      gap: 0.5rem;
+    }
+
+    .equipment-card li i {
+      color: var(--accent-secondary);
+      margin-top: 0.2rem;
+    }
+
+    /* Comparison Table */
+    .comparison-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 1rem 0;
+      font-size: 0.9rem;
+    }
+
+    .comparison-table th,
+    .comparison-table td {
+      padding: 0.85rem;
+      text-align: left;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .comparison-table th {
+      background: var(--bg-dark);
+      color: var(--accent);
+      font-weight: 600;
+      position: sticky;
+      top: 0;
+    }
+
+    .comparison-table tr:hover td {
+      background: var(--bg-card);
+    }
+
+    .comparison-table td:first-child {
+      font-weight: 500;
+      color: var(--text-light);
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 0.2rem 0.6rem;
+      border-radius: 12px;
+      font-size: 0.75rem;
+      font-weight: 500;
+    }
+
+    .badge-pro {
+      background: rgba(0, 221, 170, 0.2);
+      color: var(--accent-secondary);
+    }
+
+    .badge-mid {
+      background: rgba(0, 170, 255, 0.2);
+      color: var(--accent);
+    }
+
+    .badge-entry {
+      background: rgba(255, 170, 0, 0.2);
+      color: var(--accent-warning);
+    }
+
+    /* Info Box */
+    .info-box {
+      background: rgba(0, 170, 255, 0.1);
+      border: 1px solid rgba(0, 170, 255, 0.3);
+      border-radius: var(--radius);
+      padding: 1rem 1.25rem;
+      margin: 1rem 0;
+      display: flex;
+      gap: 1rem;
+    }
+
+    .info-box i {
+      color: var(--accent);
+      font-size: 1.25rem;
+      margin-top: 0.1rem;
+    }
+
+    .info-box h5 {
+      color: var(--accent);
+      margin-bottom: 0.5rem;
+    }
+
+    .info-box p {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+
+    .tip-box {
+      background: rgba(0, 221, 170, 0.1);
+      border-color: rgba(0, 221, 170, 0.3);
+    }
+
+    .tip-box i, .tip-box h5 {
+      color: var(--accent-secondary);
+    }
+
+    .warning-box {
+      background: rgba(255, 170, 0, 0.1);
+      border-color: rgba(255, 170, 0, 0.3);
+    }
+
+    .warning-box i, .warning-box h5 {
+      color: var(--accent-warning);
+    }
+
+    /* Interactive Tools */
+    .tool-container {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      margin: 1.5rem 0;
+    }
+
+    .tool-container h3 {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 1rem;
+      color: var(--text-light);
+    }
+
+    .tool-container h3 i {
+      color: var(--accent);
+    }
+
+    /* Budget Calculator */
+    .budget-section {
+      margin-bottom: 1.5rem;
+    }
+
+    .budget-section h4 {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .budget-items {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .budget-item {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.75rem;
+      background: var(--bg-light);
+      border-radius: var(--radius-sm);
+    }
+
+    .budget-item input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--accent);
+    }
+
+    .budget-item label {
+      flex: 1;
+      font-size: 0.9rem;
+    }
+
+    .budget-item .price {
+      color: var(--accent-secondary);
+      font-weight: 600;
+    }
+
+    .budget-total {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem;
+      background: linear-gradient(135deg, var(--accent), #0077cc);
+      border-radius: var(--radius);
+      margin-top: 1rem;
+    }
+
+    .budget-total span {
+      font-size: 1rem;
+    }
+
+    .budget-total strong {
+      font-size: 1.5rem;
+    }
+
+    /* Checklist */
+    .checklist-category {
+      margin-bottom: 1rem;
+    }
+
+    .checklist-category h4 {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      color: var(--accent);
+      margin-bottom: 0.75rem;
+      font-size: 0.95rem;
+    }
+
+    .checklist-items {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 0.5rem;
+    }
+
+    .checklist-item {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.5rem 0.75rem;
+      background: var(--bg-light);
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .checklist-item:hover {
+      background: var(--bg-card);
+    }
+
+    .checklist-item input {
+      accent-color: var(--accent);
+    }
+
+    .checklist-item.checked label {
+      text-decoration: line-through;
+      color: var(--text-dim);
+    }
+
+    /* Glossary */
+    .glossary-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1rem;
+    }
+
+    .glossary-item {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius);
+      padding: 1rem;
+    }
+
+    .glossary-item dt {
+      color: var(--accent);
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+    }
+
+    .glossary-item dd {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+
+    /* Specifications Display */
+    .specs-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.5rem;
+      margin: 1rem 0;
+    }
+
+    .spec-item {
+      display: flex;
+      justify-content: space-between;
+      padding: 0.5rem 0.75rem;
+      background: var(--bg-dark);
+      border-radius: var(--radius-sm);
+    }
+
+    .spec-item .label {
+      color: var(--text-muted);
+    }
+
+    .spec-item .value {
+      color: var(--text-light);
+      font-weight: 500;
+    }
+
+    /* Quiz */
+    .quiz-question {
+      margin-bottom: 1.5rem;
+    }
+
+    .quiz-question h4 {
+      color: var(--text-light);
+      margin-bottom: 1rem;
+    }
+
+    .quiz-options {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .quiz-option {
+      padding: 0.85rem 1rem;
+      background: var(--bg-light);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      transition: var(--transition);
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .quiz-option:hover {
+      border-color: var(--accent);
+    }
+
+    .quiz-option.selected {
+      border-color: var(--accent);
+      background: rgba(0, 170, 255, 0.1);
+    }
+
+    .quiz-option.correct {
+      border-color: var(--accent-secondary);
+      background: rgba(0, 221, 170, 0.1);
+    }
+
+    .quiz-option.incorrect {
+      border-color: var(--accent-danger);
+      background: rgba(255, 68, 102, 0.1);
+    }
+
+    .quiz-option .option-letter {
+      width: 28px;
+      height: 28px;
+      background: var(--bg-dark);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 600;
+      font-size: 0.85rem;
+    }
+
+    /* Buttons */
+    .btn {
+      padding: 0.75rem 1.5rem;
+      border: none;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: var(--transition);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), #0077cc);
+      color: white;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 5px 20px var(--accent-glow);
+    }
+
+    .btn-secondary {
+      background: var(--bg-light);
+      border: 1px solid var(--border-color);
+      color: var(--text-light);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    /* Responsive */
+    @media (max-width: 1024px) {
+      .sidebar {
+        display: none;
+      }
+      .main-content {
+        max-width: 100%;
+      }
+    }
+
+    @media (max-width: 768px) {
+      header {
+        padding: 1rem;
+      }
+      .header-content {
+        flex-direction: column;
+        align-items: stretch;
+      }
+      .search-container {
+        width: 100%;
+      }
+      .nav-tabs {
+        justify-content: center;
+      }
+      .main-content {
+        padding: 1rem;
+      }
+      .quick-stats {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .specs-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .quick-stats {
+        grid-template-columns: 1fr;
+      }
+      .equipment-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Print Styles */
+    @media print {
+      .sidebar, header, .nav-tabs, .search-container {
+        display: none;
+      }
+      .section-content {
+        max-height: none !important;
+      }
+      body {
+        background: white;
+        color: black;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-content">
+      <div class="logo">
+        <i class="fas fa-video"></i>
+        <h1>Video Equipment Mastery</h1>
+      </div>
+      <div class="search-container">
+        <i class="fas fa-search"></i>
+        <input type="text" id="searchInput" placeholder="Search equipment, terms, guides...">
+      </div>
+      <div class="nav-tabs">
+        <button class="nav-tab active" data-filter="all">All</button>
+        <button class="nav-tab" data-filter="beginner">Beginner</button>
+        <button class="nav-tab" data-filter="intermediate">Intermediate</button>
+        <button class="nav-tab" data-filter="advanced">Advanced</button>
+        <button class="nav-tab" data-filter="tools">Tools</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="main-wrapper">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="progress-tracker">
+        <div class="progress-header">
+          <span>Your Progress</span>
+          <strong id="progressPercent">0%</strong>
+        </div>
+        <div class="progress-bar">
+          <div class="progress-fill" id="progressFill" style="width: 0%"></div>
+        </div>
+      </div>
+
+      <div class="sidebar-section">
+        <div class="sidebar-title">Quick Navigation</div>
+        <ul class="sidebar-nav">
+          <li><a href="#cameras" class="active"><i class="fas fa-camera"></i> Cameras</a></li>
+          <li><a href="#lenses"><i class="fas fa-circle"></i> Lenses</a></li>
+          <li><a href="#stabilization"><i class="fas fa-arrows-alt"></i> Stabilization</a></li>
+          <li><a href="#lighting"><i class="fas fa-lightbulb"></i> Lighting</a></li>
+          <li><a href="#audio"><i class="fas fa-microphone"></i> Audio</a></li>
+          <li><a href="#storage"><i class="fas fa-sd-card"></i> Storage</a></li>
+          <li><a href="#monitors"><i class="fas fa-desktop"></i> Monitors</a></li>
+          <li><a href="#power"><i class="fas fa-battery-full"></i> Power</a></li>
+          <li><a href="#accessories"><i class="fas fa-tools"></i> Accessories</a></li>
+          <li><a href="#streaming"><i class="fas fa-broadcast-tower"></i> Streaming</a></li>
+        </ul>
+      </div>
+
+      <div class="sidebar-section">
+        <div class="sidebar-title">Interactive Tools</div>
+        <ul class="sidebar-nav">
+          <li><a href="#budget-calc"><i class="fas fa-calculator"></i> Budget Calculator</a></li>
+          <li><a href="#equipment-finder"><i class="fas fa-search-plus"></i> Equipment Finder</a></li>
+          <li><a href="#checklist"><i class="fas fa-check-square"></i> Gear Checklist</a></li>
+          <li><a href="#quiz"><i class="fas fa-question-circle"></i> Knowledge Quiz</a></li>
+          <li><a href="#glossary"><i class="fas fa-book"></i> Glossary</a></li>
+        </ul>
+      </div>
+
+      <div class="sidebar-section">
+        <div class="sidebar-title">Resources</div>
+        <ul class="sidebar-nav">
+          <li><a href="#comparison"><i class="fas fa-balance-scale"></i> Comparisons</a></li>
+          <li><a href="#recommendations"><i class="fas fa-star"></i> Recommendations</a></li>
+        </ul>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <!-- Quick Stats -->
+      <div class="quick-stats">
+        <div class="stat-card">
+          <div class="stat-icon"><i class="fas fa-book-open"></i></div>
+          <div class="stat-info">
+            <h4>12</h4>
+            <p>Equipment Categories</p>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon"><i class="fas fa-video"></i></div>
+          <div class="stat-info">
+            <h4>50+</h4>
+            <p>Products Covered</p>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon"><i class="fas fa-lightbulb"></i></div>
+          <div class="stat-info">
+            <h4>100+</h4>
+            <p>Pro Tips</p>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon"><i class="fas fa-tools"></i></div>
+          <div class="stat-info">
+            <h4>5</h4>
+            <p>Interactive Tools</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- CAMERAS SECTION -->
+      <div class="section" id="cameras" data-level="beginner">
+        <div class="section-header">
+          <div class="section-header-left">
+            <div class="section-icon"><i class="fas fa-camera"></i></div>
+            <div>
+              <h2>Cameras: Types, Features & Settings</h2>
+              <p>Understanding different camera systems and their capabilities</p>
+            </div>
+          </div>
+          <div class="section-toggle"><i class="fas fa-chevron-down"></i></div>
+        </div>
+        <div class="section-content">
+          <div class="section-inner">
+            <div class="inner-tabs">
+              <button class="inner-tab active" data-tab="camera-types">Camera Types</button>
+              <button class="inner-tab" data-tab="camera-settings">Key Settings</button>
+              <button class="inner-tab" data-tab="camera-sensors">Sensor Sizes</button>
+              <button class="inner-tab" data-tab="camera-comparison">Comparison</button>
+            </div>
+
+            <div class="tab-content active" id="camera-types">
+              <div class="equipment-grid">
+                <div class="equipment-card">
+                  <h4><i class="fas fa-camera-retro"></i> DSLR Cameras</h4>
+                  <p>Traditional workhorses with optical viewfinders and proven reliability.</p>
+                  <ul>
+                    <li><i class="fas fa-check"></i> Interchangeable lenses with vast ecosystem</li>
+                    <li><i class="fas fa-check"></i> Excellent image quality and dynamic range</li>
+                    <li><i class="fas fa-check"></i> Full manual control over all settings</li>
+                    <li><i class="fas fa-check"></i> Long battery life</li>
+                    <li><i class="fas fa-times" style="color: var(--accent-danger)"></i> Bulkier body design</li>
+                    <li><i class="fas fa-times" style="color: var(--accent-danger)"></i> Slower autofocus in video mode</li>
+                  </ul>
+                </div>
+
+                <div class="equipment-card">
+                  <h4><i class="fas fa-camera"></i> Mirrorless Cameras</h4>
+                  <p>Modern design eliminating the mirror mechanism for compact bodies.</p>
+                  <ul>
+                    <li><i class="fas fa-check"></i> Compact and lightweight design</li>
+                    <li><i class="fas fa-check"></i> Fast hybrid autofocus systems</li>
+                    <li><i class="fas fa-check"></i> Electronic viewfinder with real-time preview</li>
+                    <li><i class="fas fa-check"></i> Excellent for hybrid photo/video</li>
+                    <li><i class="fas fa-times" style="color: var(--accent-danger)"></i> Higher battery consumption</li>
+                    <li><i class="fas fa-times" style="color: var(--accent-danger)"></i> Some lens adapter limitations</li>
+                  </ul>
+                </div>
+
+                <div class="equipment-card">
+                  <h4><i class="fas fa-film"></i> Cinema Cameras</h4>
+                  <p>Purpose-built for professional video production.</p>
+                  <ul>
+                    <li><i class="fas fa-check"></i> Superior dynamic range (14+ stops)</li>
+                    <li><i class="fas fa-check"></i> Professional codecs (ProRes, RAW)</li>
+                    <li><i class="fas fa-check"></i> Built-in ND filters</li>
+                    <li><i class="fas fa-check"></i> XLR audio inputs</li>
+                    <li><i class="fas fa-times" style="color: var(--accent-danger)"></i> Higher price point</li>
+                    <li><i class="fas fa-times" style="color: var(--accent-danger)"></i> Limited photo capabilities</li>
+                  </ul>
+                </div>
+
+                <div class="equipment-card">
+                  <h4><i class="fas fa-running"></i> Action Cameras</h4>
+                  <p>Rugged, compact cameras for extreme conditions and POV shots.</p>
+                  <ul>
+                    <li><i class="fas fa-check"></i> Ultra-compact and waterproof</li>
+                    <li><i class="fas fa-check"></i> Wide-angle lens built-in</li>
+                    <li><i class="fas fa-check"></i> Excellent stabilization</li>
+                    <li><i class="fas fa-check"></i> High frame rate options</li>
+                    <li><i class="fas fa-times" style="color: var(--accent-danger)"></i> Small sensor size</li>
+                    <li><i class="fas fa-times" style="color: var(--accent-danger)"></i> Limited manual controls</li>
+                  </ul>
+                </div>
+
+                <div class="equipment-card">
+                  <h4><i class="fas fa-video"></i> Camcorders</h4>
+                  <p>All-in-one video recording solutions for events and documentary work.</p>
+                  <ul>
+                    <li><i class="fas fa-check"></i> Built-in zoom lenses</li>
+                    <li><i class="fas fa-check"></i> Ergonomic for extended shooting</li>
+                    <li><i class="fas fa-check"></i> Long recording times</li>
+                    <li><i class="fas fa-check"></i> XLR audio inputs (pro models)</li>
+                    <li><i class="fas fa-times" style="color: var(--accent-danger)"></i> Smaller sensors typically</li>
+                    <li><i class="fas fa-times" style="color: var(--accent-danger)"></i> Less cinematic look</li>
+                  </ul>
+                </div>
+
+                <div class="equipment-card">
+                  <h4><i class="fas fa-mobile-alt"></i> Smartphones</h4>
+                  <p>Always-available cameras with increasing professional capabilities.</p>
+                  <ul>
+                    <li><i class="fas fa-check"></i> Always in your pocket</li>
+                    <li><i class="fas fa-check"></i> Computational photography</li>
+                    <li><i class="fas fa-check"></i> Direct social media upload</li>
+                    <li><i class="fas fa-check"></i> 4K recording standard</li>
+                    <li><i class="fas fa-times" style="color: var(--accent-danger)"></i> Tiny sensor limitations</li>
+                    <li><i class="fas fa-times" style="color: var(--accent-danger)"></i> Limited depth of field control</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+
+            <div class="tab-content" id="camera-settings">
+              <div class="info-box">
+                <i class="fas fa-info-circle"></i>
+                <div>
+                  <h5>The Exposure Triangle</h5>
+                  <p>ISO, Aperture, and Shutter Speed work together to control exposure. Mastering their relationship is fundamental to achieving proper exposure and creative control.</p>
+                </div>
+              </div>
+
+              <div class="equipment-grid">
+                <div class="equipment-card">
+                  <h4><i class="fas fa-sun"></i> ISO (Sensitivity)</h4>
+                  <p>Controls sensor sensitivity to light.</p>
+                  <ul>
+                    <li><i class="fas fa-arrow-right"></i> Low ISO (100-400): Clean image, needs more light</li>
+                    <li><i class="fas fa-arrow-right"></i> Mid ISO (800-1600): Balanced, slight noise</li>
+                    <li><i class="fas fa-arrow-right"></i> High ISO (3200+): Low light capable, more noise</li>
+                  </ul>
+                  <div class="specs-grid">
+                    <div class="spec-item"><span class="label">Native ISO</span><span class="value">100-800</span></div>
+                    <div class="spec-item"><span class="label">Extended</span><span class="value">50-204800</span></div>
+                  </div>
+                </div>
+
+                <div class="equipment-card">
+                  <h4><i class="fas fa-circle-notch"></i> Aperture (f-stop)</h4>
+                  <p>Controls lens opening and depth of field.</p>
+                  <ul>
+                    <li><i class="fas fa-arrow-right"></i> Wide (f/1.4-2.8): Shallow DoF, more light</li>
+                    <li><i class="fas fa-arrow-right"></i> Medium (f/4-5.6): Balanced depth</li>
+                    <li><i class="fas fa-arrow-right"></i> Narrow (f/8-16): Deep DoF, sharp throughout</li>
+                  </ul>
+                  <div class="specs-grid">
+                    <div class="spec-item"><span class="label">Portrait</span><span class="value">f/1.4-2.8</span></div>
+                    <div class="spec-item"><span class="label">Landscape</span><span class="value">f/8-11</span></div>
+                  </div>
+                </div>
+
+                <div class="equipment-card">
+                  <h4><i class="fas fa-clock"></i> Shutter Speed</h4>
+                  <p>Controls exposure duration and motion blur.</p>
+                  <ul>
+                    <li><i class="fas fa-arrow-right"></i> Video rule: Double your frame rate (24fps = 1/50s)</li>
+                    <li><i class="fas fa-arrow-right"></i> Fast (1/500+): Freezes motion, less blur</li>
+                    <li><i class="fas fa-arrow-right"></i> Slow (1/30-): More blur, cinematic motion</li>
+                  </ul>
+                  <div class="specs-grid">
+                    <div class="spec-item"><span class="label">24fps video</span><span class="value">1/50s</span></div>
+                    <div class="spec-item"><span class="label">60fps video</span><span class="value">1/120s</span></div>
+                  </div>
+                </div>
+
+                <div class="equipment-card">
+                  <h4><i class="fas fa-thermometer-half"></i> White Balance</h4>
+                  <p>Controls color temperature for accurate colors.</p>
+                  <ul>
+                    <li><i class="fas fa-arrow-right"></i> Tungsten: ~3200K (warm/orange correction)</li>
+                    <li><i class="fas fa-arrow-right"></i> Daylight: ~5600K (neutral)</li>
+                    <li><i class="fas fa-arrow-right"></i> Shade: ~7000K (cool/blue correction)</li>
+                  </ul>
+                  <div class="specs-grid">
+                    <div class="spec-item"><span class="label">Indoor</span><span class="value">3200K</span></div>
+                    <div class="spec-item"><span class="label">Outdoor</span><span class="value">5600K</span></div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="info-box tip-box">
+                <i class="fas fa-lightbulb"></i>
+                <div>
+                  <h5>Pro Tip: 180° Shutter Rule</h5>
+                  <p>For natural-looking motion blur in video, set your shutter speed to double your frame rate. Shooting at 24fps? Use 1/48 or 1/50 second shutter speed.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="tab-content" id="camera-sensors">
+              <div class="equipment-grid">
+                <div class="equipment-card">
+                  <h4><i class="fas fa-expand"></i> Full Frame (35mm)</h4>
+                  <p>36mm x 24mm - The professional standard</p>
+                  <ul>
+                    <li><i class="fas fa-check"></i> Best low-light performance</li>
+                    <li><i class="fas fa-check"></i> Shallow depth of field control</li>
+                    <li><i class="fas fa-check"></i> No crop factor (1.0x)</li>
+                    <li><i class="fas fa-check"></i> Highest dynamic range</li>
+                  </ul>
+                </div>
+
+                <div class="equipment-card">
+                  <h4><i class="fas fa-compress"></i> APS-C / Super 35</h4>
+                  <p>~23mm x 15mm - Cinema standard</p>
+                  <ul>
+                    <li><i class="fas fa-check"></i> 1.5-1.6x crop factor</li>
+                    <li><i class="fas fa-check"></i> Great balance of size/quality</li>
+                    <li><i class="fas fa-check"></i> Cinema lens compatibility</li>
+                    <li><i class="fas fa-check"></i> Extended reach with telephotos</li>
+                  </ul>
+                </div>
+
+                <div class="equipment-card">
+                  <h4><i class="fas fa-compress-arrows-alt"></i> Micro Four Thirds</h4>
+                  <p>17.3mm x 13mm - Compact powerhouse</p>
+                  <ul>
+                    <li><i class="fas fa-check"></i> 2x crop factor</li>
+                    <li><i class="fas fa-check"></i> Smaller, lighter lenses</li>
+                    <li><i class="fas fa-check"></i> Excellent stabilization systems</li>
+                    <li><i class="fas fa-check"></i> Budget-friendly options</li>
+                  </ul>
+                </div>
+
+                <div class="equipment-card">
+                  <h4><i class="fas fa-mobile"></i> 1-inch Sensor</h4>
+                  <p>13.2mm x 8.8mm - Compact cameras</p>
+                  <ul>
+                    <li><i class="fas fa-check"></i> Premium compacts & drones</li>
+                    <li><i class="fas fa-check"></i> Good low-light for size</li>
+                    <li><i class="fas fa-check"></i> High zoom ratios possible</li>
+                    <li><i class="fas fa-check"></i> 4K capable</li>
+                  </ul>
+                </div>
+              </div>
+
+              <table class="comparison-table">
+                <thead>
+                  <tr>
+                    <th>Sensor Size</th>
+                    <th>Crop Factor</th>
+                    <th>Low Light</th>
+                    <th>DoF Control</th>
+                    <th>Best For</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Full Frame</td>
+                    <td>1.0x</td>
+                    <td>★★★★★</td>
+                    <td>★★★★★</td>
+                    <td>Professional work</td>
+                  </tr>
+                  <tr>
+                    <td>APS-C</td>
+                    <td>1.5-1.6x</td>
+                    <td>★★★★☆</td>
+                    <td>★★★★☆</td>
+                    <td>All-around use</td>
+                  </tr>
+                  <tr>
+                    <td>Micro 4/3</td>
+                    <td>2.0x</td>
+                    <td>★★★☆☆</td>
+                    <td>★★★☆☆</td>
+                    <td>Travel, vlogging</td>
+                  </tr>
+                  <tr>
+                    <td>1-inch</td>
+                    <td>2.7x</td>
+                    <td>★★☆☆☆</td>
+                    <td>★★☆☆☆</td>
+                    <td>Compact, drones</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="tab-content" id="camera-comparison">
+              <table class="comparison-table">
+                <thead>
+                  <tr>
+                    <th>Camera Type</th>
+                    <th>Level</th>
+                    <th>Price Range</th>
+                    <th>Video Quality</th>
+                    <th>Portability</th>
+                    <th>Best Use Case</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Cinema Camera</td>
+                    <td><span class="badge badge-pro">Pro</span></td>
+                    <td>$2,000 - $50,000+</td>
+                    <td>★★★★★</td>
+                    <td>★★☆☆☆</td>
+                    <td>Film, commercials</td>
+                  </tr>
+                  <tr>
+                    <td>Full Frame Mirrorless</td>
+                    <td><span class="badge badge-pro">Pro</span></td>
+                    <td>$1,500 - $6,500</td>
+                    <td>★★★★★</td>
+                    <td>★★★★☆</td>
+                    <td>Hybrid photo/video</td>
+                  </tr>
+                  <tr>
+                    <td>APS-C Mirrorless</td>
+                    <td><span class="badge badge-mid">Mid</span></td>
+                    <td>$800 - $2,000</td>
+                    <td>★★★★☆</td>
+                    <td>★★★★★</td>
+                    <td>Content creation</td>
+                  </tr>
+                  <tr>
+                    <td>DSLR</td>
+                    <td><span class="badge badge-mid">Mid</span></td>
+                    <td>$500 - $3,000</td>
+                    <td>★★★☆☆</td>
+                    <td>★★★☆☆</td>
+                    <td>Photography-first</td>
+                  </tr>
+                  <tr>
+                    <td>Action Camera</td>
+                    <td><span class="badge badge-entry">Entry</span></td>
+                    <td>$150 - $500</td>
+                    <td>★★★☆☆</td>
+                    <td>★★★★★</td>
+                    <td>Sports, POV</td>
+                  </tr>
+                  <tr>
+                    <td>Camcorder</td>
+                    <td><span class="badge badge-mid">Mid</span></td>
+                    <td>$300 - $5,000</td>
+                    <td>★★★☆☆</td>
+                    <td>★★★☆☆</td>
+                    <td>Events, documentary</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- LENSES SECTION -->
+      <div class="section" id="lenses" data-level="beginner">
+        <div class="section-header">
+          <div class="section-header-left">
+            <div class="section-icon"><i class="fas fa-circle"></i></div>
+            <div>
+              <h2>Lenses: Focal Lengths & Characteristics</h2>
+              <p>Choosing the right glass for every situation</p>
+            </div>
+          </div>
+          <div class="section-toggle"><i class="fas fa-chevron-down"></i></div>
+        </div>
+        <div class="section-content">
+          <div class="section-inner">
+            <div class="inner-tabs">
+              <button class="inner-tab active" data-tab="lens-types">Lens Types</button>
+              <button class="inner-tab" data-tab="focal-lengths">Focal Lengths</button>
+              <button class="inner-tab" data-tab="lens-specs">Specifications</button>
+            </div>
+
+            <div class="tab-content active" id="lens-types">
+              <div class="equipment-grid">
+                <div class="equipment-card">
+                  <h4><i class="fas fa-dot-circle"></i> Prime Lenses</h4>
+                  <p>Fixed focal length for maximum quality and speed.</p>
+                  <ul>
+                    <li><i class="fas fa-check"></i> Sharper image quality overall</li>
+                    <li><i class="fas fa-check"></i> Wider maximum apertures (f/1.2-1.8)</li>
+                    <li><i class="fas fa-check"></i> Better low-light performance</li>
+                    <li><i class="fas fa-check"></i> More compact and lightweight</li>
+                    <li><i class="fas fa-check"></i> Beautiful bokeh characteristics</li>
+                  </ul>
+                </div>
+
+                <div class="equipment-card">
+                  <h4><i class="fas fa-arrows-alt-h"></i> Zoom Lenses</h4>
+                  <p>Variable focal length for versatility.</p>
+                  <ul>
+                    <li><i class="fas fa-check"></i> Multiple focal lengths in one lens</li>
+                    <li><i class="fas fa-check"></i> Quick reframing without moving</li>
+                    <li><i class="fas fa-check"></i> Fewer lens changes needed</li>
+                    <li><i class="fas fa-check"></i> Great for run-and-gun</li>
+                    <li><i class="fas fa-check"></i> Constant aperture models available</li>
+                  </ul>
+                </div>
+
+                <div class="equipment-card">
+                  <h4><i class="fas fa-expand-arrows-alt"></i> Wide Angle</h4>
+                  <p>14-35mm - Expansive field of view.</p>
+                  <ul>
+                    <li><i class="fas fa-arrow-right"></i> Landscapes and architecture</li>
+                    <li><i class="fas fa-arrow-right"></i> Establishing shots</li>
+                    <li><i class="fas fa-arrow-right"></i> Small room interiors</li>
+                    <li><i class="fas fa-arrow-right"></i> Vlogging at arm's length</li>
+                  </ul>
+                </div>
+
+                <div class="equipment-card">
+                  <h4><i class="fas fa-user"></i> Standard/Normal</h4>
+                  <p>35-70mm - Natural perspective.</p>
+                  <ul>
+                    <li><i class="fas fa-arrow-right"></i> Most versatile range</li>
+                    <li><i class="fas fa-arrow-right"></i> Documentary work</li>
+                    <li><i class="fas fa-arrow-right"></i> Street photography</li>
+                    <li><i class="fas fa-arrow-right"></i> Natural portraits (50mm)</li>
+                  </ul>
+                </div>
+
+                <div class="equipment-card">
+                  <h4><i class="fas fa-search-plus"></i> Telephoto</h4>
+                  <p>70-200mm+ - Compressed perspective.</p>
+                  <ul>
+                    <li><i class="fas fa-arrow-right"></i> Flattering portraits (85-135mm)</li>
+                    <li><i class="fas fa-arrow-right"></i> Sports and wildlife</li>
+                    <li><i class="fas fa-arrow-right"></i> Compressed backgrounds</li>
+                    <li><i class="fas fa-arrow-right"></i> Distant subjects</li>
+                  </ul>
+                </div>
+
+                <div class="equipment-card">
+                  <h4><i class="fas fa-leaf"></i> Macro Lenses</h4>
+                  <p>1:1 magnification for extreme close-ups.</p>
+                  <ul>
+                    <li><i class="fas fa-arrow-right"></i> Product photography</li>
+                    <li><i class="fas fa-arrow-right"></i> Nature details</li>
+                    <li><i class="fas fa-arrow-right"></i> Also great for portraits</li>
+                    <li><i class="fas fa-arrow-right"></i> Exceptional sharpness</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+
+            <div class="tab-content" id="focal-lengths">
+              <table class="comparison-table">
+                <thead>
+                  <tr>
+                    <th>Focal Length</th>
+                    <th>Category</th>
+                    <th>Field of View</th>
+                    <th>Common Uses</th>
+                    <th>Characteristics</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>14-20mm</td>
+                    <td>Ultra Wide</td>
+                    <td>114°-94°</td>
+                    <td>Real estate, vlogs, astro</td>
+                    <td>Dramatic, some distortion</td>
+                  </tr>
+                  <tr>
+                    <td>24-35mm</td>
+                    <td>Wide</td>
+                    <td>84°-63°</td>
+                    <td>Landscapes, street, interiors</td>
+                    <td>Expansive, versatile</td>
+                  </tr>
+                  <tr>
+                    <td>50mm</td>
+                    <td>Standard</td>
+                    <td>46°</td>
+                    <td>General purpose, portraits</td>
+                    <td>Natural perspective</td>
+                  </tr>
+                  <tr>
+                    <td>85mm</td>
+                    <td>Short Tele</td>
+                    <td>28°</td>
+                    <td>Portraits, headshots</td>
+                    <td>Flattering compression</td>
+                  </tr>
+                  <tr>
+                    <td>100-135mm</td>
+                    <td>Medium Tele</td>
+                    <td>24°-18°</td>
+                    <td>Portraits, products</td>
+                    <td>Excellent separation</td>
+                  </tr>
+                  <tr>
+                    <td>200mm+</td>
+                    <td>Long Tele</td>
+                    <td>12° or less</td>
+                    <td>Sports, wildlife, compression</td>
+                    <td>Strong background compression</td>
+                  </tr>
+                </tbody>
+              </table>
+
+              <div class="info-box tip-box">
+                <i class="fas fa-lightbulb"></i>
+                <div>
+                  <h5>Crop Factor Conversion</h5>
+                  <p>Multiply focal length by your sensor's crop factor for 35mm equivalent. A 35mm lens on APS-C (1.5x) = 52.5mm equivalent field of view.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="tab-content" id="lens-specs">
+              <div class="equipment-grid">
+                <div class="equipment-card">
+                  <h4><i class="fas fa-adjust"></i> Maximum Aperture</h4>
+                  <p>The widest f-stop available on the lens.</p>
+                  <ul>
+                    <li><i class="fas fa-arrow-right"></i> f/1.2-1.4: Premium primes</li>
+                    <li><i class="fas fa-arrow-right"></i> f/1.8-2.0: Quality primes</li>
+                    <li><i class="fas fa-arrow-right"></i> f/2.8: Pro zoom standard</li>
+                    <li><i class="fas fa-arrow-right"></i> f/4.0: Quality zoom</li>
+                    <li><i class="fas fa-arrow-right"></i> f/3.5-5.6: Kit lens variable</li>
+                  </ul>
+                </div>
+
+                <div class="equipment-card">
+                  <h4><i class="fas fa-bullseye"></i> Autofocus Motors</h4>
+                  <p>Different AF systems for various needs.</p>
+                  <ul>
+                    <li><i class="fas fa-arrow-right"></i> STM: Smooth, quiet for video</li>
+                    <li><i class="fas fa-arrow-right"></i> USM: Fast, silent ultrasonic</li>
+                    <li><i class="fas fa-arrow-right"></i> Linear: Near-silent, precise</li>
+                    <li><i class="fas fa-arrow-right"></i> Nano USM: Hybrid speed + smooth</li>
+                  </ul>
+                </div>
+
+                <div class="equipment-card">
+                  <h4><i class="fas fa-arrows-alt"></i> Stabilization</h4>
+                  <p>In-lens image stabilization systems.</p>
+                  <ul>
+                    <li><i class="fas fa-arrow-right"></i> IS/VR/OIS: 2-5 stops compensation</li>
+                    <li><i class="fas fa-arrow-right"></i> Critical for telephoto handheld</li>
+                    <li><i class="fas fa-arrow-right"></i> Can work with body IBIS</li>
+                    <li><i class="fas fa-arrow-right"></i> Adds weight and cost</li>
+                  </ul>
+                </div>
+
+                <div class="equipment-card">
+                  <h4><i class="fas fa-ruler"></i> Minimum Focus Distance</h4>
+                  <p>How close you can get to your subject.</p>
+                  <ul>
+                    <li><i class="fas fa-arrow-right"></i> Important for product shots</li>
+                    <li><i class="fas fa-arrow-right"></i> Shorter = more versatile</li>
+                    <li><i class="fas fa-arrow-right"></i> Affects maximum magnification</li>
+                    <li><i class="fas fa-arrow-right"></i> Macro: typically 1:1 ratio</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- STABILIZATION SECTION -->
+      <div class="section" id="stabilization" data-level="beginner">
+        <div class="section-header">
+          <div class="section-header-left">
+            <div class="section-icon"><i class="fas fa-arrows-alt"></i></div>
+            <div>
+              <h2>Stabilization: Tripods, Gimbals & Movement</h2>
+              <p>Keeping your shots steady and smooth</p>
+            </div>
+          </div>
+          <div class="section-toggle"><i class="fas fa-chevron-down"></i></div>
+        </div>
+        <div class="section-content">
+          <div class="section-inner">
+            <div class="inner-tabs">
+              <button class="inner-tab active" data-tab="tripods">Tripods</button>
+              <button class="inner-tab" data-tab="gimbals">Gimbals</button>
+              <button class="inner-tab" data-tab="other-support">Other Support</button>
+            </div>
+
+            <div class="tab-content active" id="tripods">
+              <div class="equipment-grid">
+                <div class="equipment-card">
+                  <h4><i class="fas fa-mountain"></i> Video Tripods</h4>
+                  <p>Fluid heads designed for smooth panning and tilting.</p>
+                  <ul>
+                    <li><i class="fas fa-check"></i> Fluid drag for smooth movements</li>
+                    <li><i class="fas fa-check"></i> Counterbalance systems</li>
+                    <li><i class="fas fa-check"></i> Quick release plates</li>
+                    <li><i class="fas fa-check"></i> Leveling bowl or spreader</li>
+                    <li><i class="fas fa-arrow-right"></i> Weight capacity matching</li>
+                  </ul>
+                </div>
+
+                <div class="equipment-card">
+                  <h4><i class="fas fa-camera"></i> Photo Tripods</h4>
+                  <p>Ball heads for quick positioning.</p>
+                  <ul>
+                    <li><i class="fas fa-check"></i> Compact and lightweight</li>
+                    <li><i class="fas fa-check"></i> Ball head for quick adjustments</li>
+                    <li><i class="fas fa-check"></i> Travel-friendly options</li>
+                    <li><i class="fas fa-times" style="color: var(--accent-danger)"></i> Not ideal for panning video</li>
+                  </ul>
+                </div>
+
+                <div class="equipment-card">
+                  <h4><i class="fas fa-desktop"></i> Tabletop Tripods</h4>
+                  <p>Compact support for small cameras and vlogging.</p>
+                  <ul>
+                    <li><i class="fas fa-check"></i> Ultra-portable</li>
+                    <li><i class="fas fa-check"></i> Flexible legs (GorillaPod)</li>
+                    <li><i class="fas fa-check"></i> Doubles as handgrip</li>
+                    <li><i class="fas fa-check"></i> Great for smartphones</li>
+                  </ul>
+                </div>
+
+                <div class="equipment-card">
+                  <h4><i class="fas fa-cog"></i> Tripod Heads</h4>
+                  <p>The most critical component for smooth movement.</p>
+                  <ul>
+                    <li><i class="fas fa-arrow-right"></i> Fluid Head: Smooth video pans</li>
+                    <li><i class="fas fa-arrow-right"></i> Ball Head: Quick positioning</li>
+                    <li><i class="fas fa-arrow-right"></i> 3-Way Head: Precise control</li>
+                    <li><i class="fas fa-arrow-right"></i> Gimbal Head: Heavy telephoto</li>
+                  </ul>
+                </div>
+              </div>
+
+              <div class="info-box">
+                <i class="fas fa-info-circle"></i>
+                <div>
+                  <h5>Weight Capacity Rule</h5>
+                  <p>Always choose a tripod rated for at least 1.5-2x your total setup weight (camera + lens + accessories). This ensures stability and longevity.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="tab-content" id="gimbals">
+              <div class="equipment-grid">
+                <div class="equipment-card">
+                  <h4><i class="fas fa-cube"></i> 3-Axis Gimbals</h4>
+                  <p>Motorized stabilization for buttery smooth footage.</p>
+                  <ul>
+                    <li><i class="fas fa-check"></i> Stabilizes pan, tilt, and roll</li>
+                    <li><i class="fas fa-check"></i> Follow modes for dynamic shots</li>
+                    <li><i class="fas fa-check"></i> App control and time-lapse</li>
+                    <li><i class="fas fa-check"></i> Works while walking/running</li>
+                    <li><i class="fas fa-times" style="color: var(--accent-danger)"></i> Requires balancing</li>
+                    <li><i class="fas fa-times" style="color: var(--accent-danger)"></i> Battery dependent</li>
+                  </ul>
+                </div>
+
+                <div class="equipment-card">
+                  <h4><i class="fas fa-mobile-alt"></i> Smartphone Gimbals</h4>
+                  <p>Compact stabilizers for mobile filmmaking.</p>
+                  <ul>
+                    <li><i class="fas fa-check"></i> Affordable entry point</li>
+                    <li><i class="fas fa-check"></i> Face tracking features</li>
+                    <li><i class="fas fa-check"></i> Gesture control</li>
+                    <li><i class="fas fa-check"></i> Compact and portable</li>
+                  </ul>
+                </div>
+
+                <div class="equipment-card">
+                  <h4><i class="fas fa-video"></i> Camera Gimbals</h4>
+                  <p>Professional stabilizers for cinema cameras.</p>
+                  <ul>
+                    <li><i class="fas fa-arrow-right"></i> Payload: 2kg to 9kg+</li>
+                    <li><i class="fas fa-arrow-right"></i> Focus wheel control</li>
+                    <li><i class="fas fa-arrow-right"></i> Multi-mount accessories</li>
+                    <li><i class="fas fa-arrow-right"></i> Remote follow focus</li>
+                  </ul>
+                </div>
+
+                <div class="equipment-card">
+                  <h4><i class="fas fa-sync"></i> Gimbal Modes</h4>
+                  <p>Different movement modes for various shots.</p>
+                  <ul>
+                    <li><i class="fas fa-arrow-right"></i> Follow: Camera follows movement</li>
+                    <li><i class="fas fa-arrow-right"></i> Lock: Maintains fixed direction</li>
+                    <li><i class="fas fa-arrow-right"></i> POV: Full 3-axis follow</li>
+                    <li><i class="fas fa-arrow-right"></i> Vortex: 360° barrel rolls</li>
+                  </ul>
+                </div>
+              </div>
+
+              <table class="comparison-table">
+                <thead>
+                  <tr>
+                    <th>Gimbal Type</th>
+                    <th>Payload</th>
+                    <th>Price Range</th>
+                    <th>Best For</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Smartphone</td>
+                    <td>150-300g</td>
+                    <td>$50-$150</td>
+                    <td>Mobile content, vlogging</td>
+                  </tr>
+                  <tr>
+                    <td>Compact Camera</td>
+                    <td>0.5-2kg</td>
+                    <td>$150-$400</td>
+                    <td>Mirrorless, small setups</td>
+                  </tr>
+                  <tr>
+                    <td>Professional</td>
+                    <td>2-4.5kg</td>
+                    <td>$400-$800</td>
+                    <td>Full frame + pro lenses</td>
+                  </tr>
+                  <tr>
+                    <td>Cinema</td>
+                    <td>4-9kg+</td>
+                    <td>$800-$3000+</td>
+                    <td>Cinema rigs, heavy setups</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="tab-content" id="other-support">
+              <div class="equipment-grid">
+                <div class="equipment-card">
+                  <h4><i class="fas fa-arrows-alt-h"></i> Sliders</h4>
+                  <p>Linear motion for cinematic reveals and tracking.</p>
+                  <ul>
+                    <li><i class="fas fa-check"></i> Smooth lateral movement</li>
+                    <li><i class="fas fa-check"></i> Parallax effects</li>
+                    <li><i class="fas fa-check"></i> Motorized options available</li>
+                    <li><i class="fas fa-arrow-right"></i> Sizes: 30cm to 150cm+</li>
+                  </ul>
+                </div>
+
+                <div class="equipment-card">
+                  <h4><i class="fas fa-male"></i> Shoulder Rigs</h4>
+                  <p>Body-mounted support for documentary style.</p>
+                  <ul>
+                    <li><i class="fas fa-check"></i> Weight distribution</li>
+                    <li><i class="fas fa-check"></i> Natural handheld motion</li>
+                    <li><i class="fas fa-check"></i> Multiple mounting points</li>
+                    <li><i class="fas fa-check"></i> Follow focus compatibility</li>
+                  </ul>
+                </div>
+
+                <div class="equipment-card">
+                  <h4><i class="fas fa-magic"></i> Monopods</h4>
+                  <p>Single-leg support for mobility with stability.</p>
+                  <ul>
+                    <li><i class="fas fa-check"></i> Quick setup and movement</li>
+                    <li><i class="fas fa-check"></i> Events and sports</li>
+                    <li><i class="fas fa-check"></i> Fluid base available</li>
+                    <li><i class="fas fa-check"></i> Can extend as boom</li>
+                  </ul>
+                </div>
+
+                <div class="equipment-card">
+                  <h4><i class="fas fa-car"></i> Dollies & Jibs</h4>
+                  <p>Advanced movement systems for production.</p>
+                  <ul>
+                    <li><i class="fas fa-arrow-right"></i> Dolly: Track-based smooth moves</li>
+                    <li><i class="fas fa-arrow-right"></i> Jib: Vertical crane movements</li>
+                    <li><i class="fas fa-arrow-right"></i> Combination systems</li>
+                    <li><i class="fas fa-arrow-right"></i> Motorized/remote options</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- LIGHTING SECTION -->
+      <div class="section" id="lighting" data-level="intermediate">
+        <div class="section-header">
+          <div class="section-header-left">
+            <div class="section-icon"><i class="fas fa-lightbulb"></i></div>
+            <div>
+              <h2>Lighting Equipment: Types & Techniques</h2>
+              <p>Shaping light for professional results</p>
+            </div>
+          </div>
+          <div class="section-toggle"><i class="fas fa-chevron-down"></i></div>
+        </div>
+        <div class="section-content">
+          <div class="section-inner">
+            <div class="inner-tabs">
+              <button class="inner-tab active" data-tab="light-types">Light Types</button>
+              <button class="inner-tab" data-tab="light-modifiers">Modifiers</button>
+              <button class="inner-tab" data-tab="lighting-setups">Setups</button>
+              <button class="inner-tab" data-tab="color-temp">Color Temperature</button>
+            </div>
+
+            <div class="tab-content active" id="light-types">
+              <div class="equipment-grid">
+                <div class="equipment-card">
+                  <h4><i class="fas fa-th"></i> LED Panels</h4>
+                  <p>Modern, efficient, versatile lighting workhorses.</p>
+                  <ul>
+                    <li><i class="fas fa-check"></i> Bi-color temperature control</li>
+                    <li><i class="fas fa-check"></i> Dimmable (0-100%)</li>
+                    <li><i class="fas fa-check"></i> Low heat output</li>
+                    <li><i class="fas fa-check"></i> Battery or AC powered</li>
+                    <li><i class="fas fa-check"></i> RGB options available</li>
+                  </ul>
+                </div>
+
+                <div class="equipment-card">
+                  <h4><i class="fas fa-circle"></i> Fresnel Lights</h4>
+                  <p>Traditional focused beam control.</p>
+                  <ul>
+                    <li><i class="fas fa-check"></i> Adjustable beam angle</li>
+                    <li><i class="fas fa-check"></i> Hard, directional light</li>
+                    <li><i class="fas fa-check"></i> Classic cinematic look</li>
+                    <li><i class="fas fa-check"></i> LED versions now common</li>
+                  </ul>
+                </div>
+
+                <div class="equipment-card">
+                  <h4><i class="fas fa-bolt"></i> COB Lights</h4>
+                  <p>Chip-on-board high-output LEDs.</p>
+                  <ul>
+                    <li><i class="fas fa-check"></i> High brightness output</li>
+                    <li><i class="fas fa-check"></i> Point source for modifiers</li>
+                    <li><i class="fas fa-check"></i> Bowens mount compatible</li>
+                    <li><i class="fas fa-check"></i> Studio-grade quality</li>
+                  </ul>
+                </div>
+
+                <div class="equipment-card">
+                  <h4><i class="fas fa-sun"></i> Tube Lights</h4>
+                  <p>Versatile accent and fill lighting.</p>
+                  <ul>
+                    <li><i class="fas fa-check"></i> RGB full color spectrum</li>
+                    <li><i class="fas fa-check"></i> Practical light in frame</li>
+                    <li><i class="fas fa-check"></i> Effects and animations</li>
+                    <li><i class="fas fa-check"></i> Magnetic mounting</li>
+                  </ul>
+                </div>
+
+                <div class="equipment-card">
+                  <h4><i class="fas fa-square"></i> Ring Lights</h4>
+                  <p>Circular lights for even frontal illumination.</p>
+                  <ul>
+                    <li><i class="fas fa-check"></i> Shadowless frontal light</li>
+                    <li><i class="fas fa-check"></i> Distinctive ring catchlight</li>
+                    <li><i class="fas fa-check"></i> Great for beauty/vlogging</li>
+                    <li><i class="fas fa-check"></i> Sizes from 6" to 18"+</li>
+                  </ul>
+                </div>
+
+                <div class="equipment-card">
+                  <h4><i class="fas fa-cube"></i> Pocket/On-Camera</h4>
+                  <p>Small, portable lighting solutions.</p>
+                  <ul>
+                    <li><i class="fas fa-check"></i> Hot shoe mounted</li>
+                    <li><i class="fas fa-check"></i> USB-C rechargeable</li>
+                    <li><i class="fas fa-check"></i> Great for run-and-gun</li>
+                    <li><i class="fas fa-check"></i> RGB effects options</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+
+            <div class="tab-content" id="light-modifiers">
+              <div class="equipment-grid">
+                <div class="equipment-card">
+                  <h4><i class="fas fa-box-open"></i> Softboxes</h4>
+                  <p>Create soft, wrapping light quality.</p>
+                  <ul>
+                    <li><i class="fas fa-arrow-right"></i> Rectangle: General purpose</li>
+                    <li><i class="fas fa-arrow-right"></i> Octagon: Natural catchlights</li>
+                    <li><i class="fas fa-arrow-right"></i> Strip: Accent and rim light</li>
+                    <li><i class="fas fa-arrow-right"></i> Lantern: 360° soft light</li>
+                  </ul>
+                </div>
+
+                <div class="equipment-card">
+                  <h4><i class="fas fa-umbrella"></i> Umbrellas</h4>
+                  <p>Quick, affordable light modification.</p>
+                  <ul>
+                    <li><i class="fas fa-arrow-right"></i> Shoot-through: Soft, closer</li>
+                    <li><i class="fas fa-arrow-right"></i> Reflective: More punch, control</li>
+                    <li><i class="fas fa-arrow-right"></i> White/Silver/Gold surfaces</li>
+                    <li><i class="fas fa-arrow-right"></i> Easy setup and transport</li>
+                  </ul>
+                </div>
+
+                <div class="equipment-card">
+                  <h4><i class="fas fa-border-none"></i> Diffusion</h4>
+                  <p>Soften and spread light sources.</p>
+                  <ul>
+                    <li><i class="fas fa-arrow-right"></i> Diffusion panels/frames</li>
+                    <li><i class="fas fa-arrow-right"></i> Scrims: Reduce intensity</li>
+                    <li><i class="fas fa-arrow-right"></i> Silks: Soft outdoor light</li>
+                    <li><i class="fas fa-arrow-right"></i> DIY: Shower curtains</li>
+                  </ul>
+                </div>
+
+                <div class="equipment-card">
+                  <h4><i class="fas fa-clone"></i> Reflectors</h4>
+                  <p>Bounce and redirect existing light.</p>
+                  <ul>
+                    <li><i class="fas fa-arrow-right"></i> 5-in-1: Multiple surfaces</li>
+                    <li><i class="fas fa-arrow-right"></i> White: Soft fill</li>
+                    <li><i class="fas fa-arrow-right"></i> Silver: Stronger bounce</li>
+                    <li><i class="fas fa-arrow-right"></i> Gold: Warm skin tones</li>
+                  </ul>
+                </div>
+
+                <div class="equipment-card">
+                  <h4><i class="fas fa-adjust"></i> Flags & Cutters</h4>
+                  <p>Block and shape light precisely.</p>
+                  <ul>
+                    <li><i class="fas fa-arrow-right"></i> Flags: Block light entirely</li>
+                    <li><i class="fas fa-arrow-right"></i> Barn doors: Directional control</li>
+                    <li><i class="fas fa-arrow-right"></i> Grids/Eggcrates: Narrow beam</li>
+                    <li><i class="fas fa-arrow-right"></i> Gobos: Shaped patterns</li>
+                  </ul>
+                </div>
+
+                <div class="equipment-card">
+                  <h4><i class="fas fa-filter"></i> Gels</h4>
+                  <p>Color correction and creative effects.</p>
+                  <ul>
+                    <li><i class="fas fa-arrow-right"></i> CTO: Warm (daylight to tungsten)</li>
+                    <li><i class="fas fa-arrow-right"></i> CTB: Cool (tungsten to daylight)</li>
+                    <li><i class="fas fa-arrow-right"></i> ND: Reduce intensity</li>
+                    <li><i class="fas fa-arrow-right"></i> Creative colors for mood</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+
+            <div class="tab-content" id="lighting-setups">
+              <div class="info-box">
+                <i class="fas fa-info-circle"></i>
+                <div>
+                  <h5>Three-Point Lighting</h5>
+                  <p>The foundation of all lighting setups. Master this before moving to more complex arrangements.</p>
+                </div>
+              </div>
+
+              <div class="equipment-grid">
+                <div class="equipment-card">
+                  <h4><i class="fas fa-sun"></i> Key Light</h4>
+                  <p>Main light source - establishes exposure and mood.</p>
+                  <ul>
+                    <li><i class="fas fa-arrow-right"></i> Brightest light in setup</li>
+                    <li><i class="fas fa-arrow-right"></i> 45° angle typical position</li>
+                    <li><i class="fas fa-arrow-right"></i> Sets shadow direction</li>
+                    <li><i class="fas fa-arrow-right"></i> Determines overall exposure</li>
+                  </ul>
+                </div>
+
+                <div class="equipment-card">
+                  <h4><i class="fas fa-cloud-sun"></i> Fill Light</h4>
+                  <p>Reduces shadow contrast from key light.</p>
+                  <ul>
+                    <li><i class="fas fa-arrow-right"></i> Opposite side from key</li>
+                    <li><i class="fas fa-arrow-right"></i> Softer, less intense</li>
+                    <li><i class="fas fa-arrow-right"></i> Controls contrast ratio</li>
+                    <li><i class="fas fa-arrow-right"></i> Can use reflector instead</li>
+                  </ul>
+                </div>
+
+                <div class="equipment-card">
+                  <h4><i class="fas fa-star"></i> Back/Rim Light</h4>
+                  <p>Separates subject from background.</p>
+                  <ul>
+                    <li><i class="fas fa-arrow-right"></i> Behind subject, aimed at back</li>
+                    <li><i class="fas fa-arrow-right"></i> Creates edge definition</li>
+                    <li><i class="fas fa-arrow-right"></i> Adds depth and dimension</li>
+                    <li><i class="fas fa-arrow-right"></i> Often harder light source</li>
+                  </ul>
+                </div>
+
+                <div class="equipment-card">
+                  <h4><i class="fas fa-image"></i> Background Light</h4>
+                  <p>Illuminates the background separately.</p>
+                  <ul>
+                    <li><i class="fas fa-arrow-right"></i> Controls background exposure</li>
+                    <li><i class="fas fa-arrow-right"></i> Can add color/texture</li>
+                    <li><i class="fas fa-arrow-right"></i> Creates depth in scene</li>
+                    <li><i class="fas fa-arrow-right"></i> Essential for green screen</li>
+                  </ul>
+                </div>
+              </div>
+
+              <div class="info-box tip-box">
+                <i class="fas fa-lightbulb"></i>
+                <div>
+                  <h5>Lighting Ratios</h5>
+                  <p>2:1 ratio (1 stop difference) creates natural, low-contrast look. 4:1 ratio (2 stops) adds drama. 8:1 (3 stops) is very dramatic with deep shadows.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="tab-content" id="color-temp">
+              <table class="comparison-table">
+                <thead>
+                  <tr>
+                    <th>Color Temperature</th>
+                    <th>Kelvin</th>
+                    <th>Source</th>
+                    <th>Appearance</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Candlelight</td>
+                    <td>1800-2000K</td>
+                    <td>Candles, fire</td>
+                    <td>Very warm orange</td>
+                  </tr>
+                  <tr>
+                    <td>Tungsten</td>
+                    <td>2700-3200K</td>
+                    <td>Incandescent bulbs</td>
+                    <td>Warm orange/yellow</td>
+                  </tr>
+                  <tr>
+                    <td>Halogen</td>
+                    <td>3200-3500K</td>
+                    <td>Studio tungsten</td>
+                    <td>Warm white</td>
+                  </tr>
+                  <tr>
+                    <td>Fluorescent</td>
+                    <td>4000-4500K</td>
+                    <td>Office lights</td>
+                    <td>Neutral (green tint)</td>
+                  </tr>
+                  <tr>
+                    <td>Daylight</td>
+                    <td>5500-6000K</td>
+                    <td>Midday sun</td>
+                    <td>Neutral white</td>
+                  </tr>
+                  <tr>
+                    <td>Cloudy/Shade</td>
+                    <td>6500-7500K</td>
+                    <td>Overcast sky</td>
+                    <td>Cool blue</td>
+                  </tr>
+                  <tr>
+                    <td>Blue Hour</td>
+                    <td>9000-12000K</td>
+                    <td>Twilight</td>
+                    <td>Deep blue</td>
+                  </tr>
+                </tbody>
+              </table>
+
+              <div class="info-box warning-box">
+                <i class="fas fa-exclamation-triangle"></i>
+                <div>
+                  <h5>Mixed Lighting Warning</h5>
+                  <p>Avoid mixing different color temperature sources unless intentional. If you must mix, gel your lights to match or embrace the color contrast creatively.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- AUDIO SECTION -->
+      <div class="section" id="audio" data-level="beginner">
+        <div class="section-header">
+          <div class="section-header-left">
+            <div class="section-icon"><i class="fas fa-microphone"></i></div>
+            <div>
+              <h2>Audio Equipment: Capturing Quality Sound</h2>
+              <p>Because audio is 50% of the video experience</p>
+            </div>
+          </div>
+          <div class="section-toggle"><i class="fas fa-chevron-down"></i></div>
+        </div>
+        <div class="section-content">
+          <div class="section-inner">
+            <div class="inner-tabs">
+              <button class="inner-tab active" data-tab="mic-types">Microphone Types</button>
+              <button class="inner-tab" data-tab="recorders">Recorders</button>
+              <button class="inner-tab" data-tab="audio-accessories">Accessories</button>
+            </div>
+
+            <div class="tab-content active" id="mic-types">
+              <div class="equipment-grid">
+                <div class="equipment-card">
+                  <h4><i class="fas fa-user-tie"></i> Lavalier (Lapel)</h4>
+                  <p>Small clip-on microphones for dialogue.</p>
+                  <ul>
+                    <li><i class="fas fa-check"></i> Hands-free operation</li>
+                    <li><i class="fas fa-check"></i> Consistent voice levels</li>
+                    <li><i class="fas fa-check"></i> Can be hidden in clothing</li>
+                    <li><i class="fas fa-check"></i> Wired or wireless options</li>
+                    <li><i class="fas fa-times" style="color: var(--accent-danger)"></i> Susceptible to clothing rustle</li>
+                  </ul>
+                </div>
+
+                <div class="equipment-card">
+                  <h4><i class="fas fa-microphone-alt"></i> Shotgun</h4>
+                  <p>Highly directional for focused pickup.</p>
+                  <ul>
+                    <li><i class="fas fa-check"></i> Rejects off-axis sound</li>
+                    <li><i class="fas fa-check"></i> Great for boom operation</li>
+                    <li><i class="fas fa-check"></i> On-camera mounting</li>
+                    <li><i class="fas fa-check"></i> Outdoor dialogue capture</li>
+                    <li><i class="fas fa-times" style="color: var(--accent-danger)"></i> Wind sensitive</li>
+                  </ul>
+                </div>
+
+                <div class="equipment-card">
+                  <h4><i class="fas fa-podcast"></i> Condenser</h4>
+                  <p>High-sensitivity studio microphones.</p>
+                  <ul>
+                    <li><i class="fas fa-check"></i> Detailed, accurate sound</li>
+                    <li><i class="fas fa-check"></i> Large diaphragm for voice</li>
+                    <li><i class="fas fa-check"></i> Small diaphragm for instruments</li>
+                    <li><i class="fas fa-check"></i> Requires phantom power (48V)</li>
+                    <li><i class="fas fa-times" style="color: var(--accent-danger)"></i> Picks up room ambience</li>
+                  </ul>
+                </div>
+
+                <div class="equipment-card">
+                  <h4><i class="fas fa-volume-up"></i> Dynamic</h4>
+                  <p>Rugged, versatile microphones.</p>
+                  <ul>
+                    <li><i class="fas fa-check"></i> Durable construction</li>
+                    <li><i class="fas fa-check"></i> Handles high SPL</li>
+                    <li><i class="fas fa-check"></i> No phantom power needed</li>
+                    <li><i class="fas fa-check"></i> Rejects background noise</li>
+                    <li><i class="fas fa-check"></i> Great for podcasts</li>
+                  </ul>
+                </div>
+
+                <div class="equipment-card">
+                  <h4><i class="fas fa-wifi"></i> Wireless Systems</h4>
+                  <p>Transmitter/receiver setups for mobility.</p>
+                  <ul>
+                    <li><i class="fas fa-arrow-right"></i> UHF: Professional, longer range</li>
+                    <li><i class="fas fa-arrow-right"></i> 2.4GHz: Compact, affordable</li>
+                    <li><i class="fas fa-arrow-right"></i> Built-in recording backup</li>
+                    <li><i class="fas fa-arrow-right"></i> Dual-channel systems</li>
+                  </ul>
+                </div>
+
+                <div class="equipment-card">
+                  <h4><i class="fas fa-broadcast-tower"></i> USB Microphones</h4>
+                  <p>Plug-and-play computer recording.</p>
+                  <ul>
+                    <li><i class="fas fa-check"></i> No interface needed</li>
+                    <li><i class="fas fa-check"></i> Built-in preamps</li>
+                    <li><i class="fas fa-check"></i> Easy streaming setup</li>
+                    <li><i class="fas fa-times" style="color: var(--accent-danger)"></i> Limited to computer use</li>
+                  </ul>
+                </div>
+              </div>
+
+              <table class="comparison-table">
+                <thead>
+                  <tr>
+                    <th>Polar Pattern</th>
+                    <th>Pickup</th>
+                    <th>Best Use</th>
+                    <th>Example Mics</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Cardioid</td>
+                    <td>Front focused</td>
+                    <td>Vocals, podcasts</td>
+                    <td>SM7B, AT2020</td>
+                  </tr>
+                  <tr>
+                    <td>Super/Hypercardioid</td>
+                    <td>Narrow front</td>
+                    <td>Film, boom operation</td>
+                    <td>NTG3, MKH416</td>
+                  </tr>
+                  <tr>
+                    <td>Omnidirectional</td>
+                    <td>All directions</td>
+                    <td>Ambience, lavs</td>
+                    <td>DPA 4060</td>
+                  </tr>
+                  <tr>
+                    <td>Figure-8</td>
+                    <td>Front and back</td>
+                    <td>Interviews, stereo</td>
+                    <td>Ribbon mics</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="tab-content" id="recorders">
+              <div class="equipment-grid">
+                <div class="equipment-card">
+                  <h4><i class="fas fa-hdd"></i> Field Recorders</h4>
+                  <p>Portable, professional audio recording.</p>
+                  <ul>
+                    <li><i class="fas fa-check"></i> High-quality preamps</li>
+                    <li><i class="fas fa-check"></i> XLR/TRS inputs</li>
+                    <li><i class="fas fa-check"></i> 32-bit float recording</li>
+                    <li><i class="fas fa-check"></i> Timecode support</li>
+                    <li><i class="fas fa-arrow-right"></i> Popular: Zoom F6, Sound Devices</li>
+                  </ul>
+                </div>
+
+                <div class="equipment-card">
+                  <h4><i class="fas fa-mobile-alt"></i> Handheld Recorders</h4>
+                  <p>All-in-one portable recording.</p>
+                  <ul>
+                    <li><i class="fas fa-check"></i> Built-in microphones</li>
+                    <li><i class="fas fa-check"></i> Affordable entry point</li>
+                    <li><i class="fas fa-check"></i> External mic inputs</li>
+                    <li><i class="fas fa-check"></i> USB audio interface mode</li>
+                    <li><i class="fas fa-arrow-right"></i> Popular: Zoom H5, H6, Tascam</li>
+                  </ul>
+                </div>
+
+                <div class="equipment-card">
+                  <h4><i class="fas fa-sliders-h"></i> Audio Interfaces</h4>
+                  <p>Computer-based recording solution.</p>
+                  <ul>
+                    <li><i class="fas fa-check"></i> Studio quality preamps</li>
+                    <li><i class="fas fa-check"></i> Low latency monitoring</li>
+                    <li><i class="fas fa-check"></i> Multiple I/O options</li>
+                    <li><i class="fas fa-check"></i> DAW integration</li>
+                    <li><i class="fas fa-arrow-right"></i> Popular: Focusrite, Universal Audio</li>
+                  </ul>
+                </div>
+
+                <div class="equipment-card">
+                  <h4><i class="fas fa-headphones-alt"></i> Mixer/Recorders</h4>
+                  <p>Combined mixing and recording.</p>
+                  <ul>
+                    <li><i class="fas fa-check"></i> Real-time mixing</li>
+                    <li><i class="fas fa-check"></i> Multi-track recording</li>
+                    <li><i class="fas fa-check"></i> Live production ready</li>
+                    <li><i class="fas fa-check"></i> Effects processing</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+
+            <div class="tab-content" id="audio-accessories">
+              <div class="equipment-grid">
+                <div class="equipment-card">
+                  <h4><i class="fas fa-wind"></i> Wind Protection</h4>
+                  <ul>
+                    <li><i class="fas fa-arrow-right"></i> Foam windscreens: Light wind</li>
+                    <li><i class="fas fa-arrow-right"></i> Deadcats/Furies: Moderate wind</li>
+                    <li><i class="fas fa-arrow-right"></i> Blimp/Zeppelin: Heavy wind</li>
+                  </ul>
+                </div>
+
+                <div class="equipment-card">
+                  <h4><i class="fas fa-expand-arrows-alt"></i> Boom Poles</h4>
+                  <ul>
+                    <li><i class="fas fa-arrow-right"></i> Carbon fiber: Lightweight</li>
+                    <li><i class="fas fa-arrow-right"></i> Internal cabling option</li>
+                    <li><i class="fas fa-arrow-right"></i> Lengths: 3-18+ feet</li>
+                  </ul>
+                </div>
+
+                <div class="equipment-card">
+                  <h4><i class="fas fa-headphones"></i> Monitoring</h4>
+                  <ul>
+                    <li><i class="fas fa-arrow-right"></i> Closed-back headphones</li>
+                    <li><i class="fas fa-arrow-right"></i> In-ear monitors</li>
+                    <li><i class="fas fa-arrow-right"></i> Headphone amplifiers</li>
+                  </ul>
+                </div>
+
+                <div class="equipment-card">
+                  <h4><i class="fas fa-plug"></i> Cables & Adapters</h4>
+                  <ul>
+                    <li><i class="fas fa-arrow-right"></i> XLR cables (balanced)</li>
+                    <li><i class="fas fa-arrow-right"></i> TRS/TRRS adapters</li>
+                    <li><i class="fas fa-arrow-right"></i> Attenuators (-20dB)</li>
+                  </ul>
+                </div>
+              </div>
+
+              <div class="info-box tip-box">
+                <i class="fas fa-lightbulb"></i>
+                <div>
+                  <h5>Audio Level Guidelines</h5>
+                  <p>Record dialogue peaking around -12dB to -6dB. This leaves headroom for loud sounds and post-processing. Never let audio clip (hit 0dB)!</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- STORAGE SECTION -->
+      <div class="section" id="storage" data-level="beginner">
+        <div class="section-header">
+          <div class="section-header-left">
+            <div class="section-icon"><i class="fas fa-sd-card"></i></div>
+            <div>
+              <h2>Storage: Memory Cards & Media</h2>
+              <p>Fast, reliable storage for your footage</p>
+            </div>
+          </div>
+          <div class="section-toggle"><i class="fas fa-chevron-down"></i></div>
+        </div>
+        <div class="section-content">
+          <div class="section-inner">
+            <div class="equipment-grid">
+              <div class="equipment-card">
+                <h4><i class="fas fa-sd-card"></i> SD/SDXC Cards</h4>
+                <p>Most common format for consumer/prosumer cameras.</p>
+                <ul>
+                  <li><i class="fas fa-arrow-right"></i> UHS-I: Up to 104MB/s</li>
+                  <li><i class="fas fa-arrow-right"></i> UHS-II: Up to 312MB/s</li>
+                  <li><i class="fas fa-arrow-right"></i> V30: Minimum 30MB/s (4K)</li>
+                  <li><i class="fas fa-arrow-right"></i> V60/V90: High bitrate video</li>
+                </ul>
+              </div>
+
+              <div class="equipment-card">
+                <h4><i class="fas fa-memory"></i> CFexpress Cards</h4>
+                <p>High-speed cards for professional cameras.</p>
+                <ul>
+                  <li><i class="fas fa-arrow-right"></i> Type A: Compact, 800MB/s</li>
+                  <li><i class="fas fa-arrow-right"></i> Type B: Larger, 1700MB/s+</li>
+                  <li><i class="fas fa-arrow-right"></i> Required for 8K, high bitrate</li>
+                  <li><i class="fas fa-arrow-right"></i> Premium price point</li>
+                </ul>
+              </div>
+
+              <div class="equipment-card">
+                <h4><i class="fas fa-compact-disc"></i> CFast Cards</h4>
+                <p>Cinema camera standard (legacy).</p>
+                <ul>
+                  <li><i class="fas fa-arrow-right"></i> Up to 525MB/s</li>
+                  <li><i class="fas fa-arrow-right"></i> Blackmagic, Canon Cinema</li>
+                  <li><i class="fas fa-arrow-right"></i> Being replaced by CFexpress</li>
+                </ul>
+              </div>
+
+              <div class="equipment-card">
+                <h4><i class="fas fa-hdd"></i> SSDs</h4>
+                <p>External recording for long-form content.</p>
+                <ul>
+                  <li><i class="fas fa-arrow-right"></i> USB-C direct recording</li>
+                  <li><i class="fas fa-arrow-right"></i> Larger capacities (1TB+)</li>
+                  <li><i class="fas fa-arrow-right"></i> Cost-effective per GB</li>
+                  <li><i class="fas fa-arrow-right"></i> Check camera compatibility</li>
+                </ul>
+              </div>
+            </div>
+
+            <table class="comparison-table">
+              <thead>
+                <tr>
+                  <th>Video Format</th>
+                  <th>Bitrate</th>
+                  <th>Min. Speed</th>
+                  <th>Recommended Card</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>1080p 24fps H.264</td>
+                  <td>~25Mbps</td>
+                  <td>V10 (10MB/s)</td>
+                  <td>Any modern SD</td>
+                </tr>
+                <tr>
+                  <td>4K 30fps H.264</td>
+                  <td>~100Mbps</td>
+                  <td>V30 (30MB/s)</td>
+                  <td>UHS-I V30</td>
+                </tr>
+                <tr>
+                  <td>4K 60fps H.265</td>
+                  <td>~200Mbps</td>
+                  <td>V60 (60MB/s)</td>
+                  <td>UHS-II V60</td>
+                </tr>
+                <tr>
+                  <td>4K ProRes</td>
+                  <td>~500Mbps</td>
+                  <td>V90 (90MB/s)</td>
+                  <td>UHS-II V90 / CFexpress</td>
+                </tr>
+                <tr>
+                  <td>8K / RAW</td>
+                  <td>1000Mbps+</td>
+                  <td>125MB/s+</td>
+                  <td>CFexpress Type B</td>
+                </tr>
+              </tbody>
+            </table>
+
+            <div class="info-box warning-box">
+              <i class="fas fa-exclamation-triangle"></i>
+              <div>
+                <h5>Always Have Backup Cards</h5>
+                <p>Bring 2-3x the storage you think you'll need. Format cards in-camera before shoots. Consider dual card slot cameras for redundancy.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- MONITORS SECTION -->
+      <div class="section" id="monitors" data-level="intermediate">
+        <div class="section-header">
+          <div class="section-header-left">
+            <div class="section-icon"><i class="fas fa-desktop"></i></div>
+            <div>
+              <h2>Monitors & Displays</h2>
+              <p>External monitoring for accurate exposure and focus</p>
+            </div>
+          </div>
+          <div class="section-toggle"><i class="fas fa-chevron-down"></i></div>
+        </div>
+        <div class="section-content">
+          <div class="section-inner">
+            <div class="equipment-grid">
+              <div class="equipment-card">
+                <h4><i class="fas fa-tv"></i> On-Camera Monitors</h4>
+                <p>5-7" displays mounted to camera.</p>
+                <ul>
+                  <li><i class="fas fa-check"></i> Larger view than LCD</li>
+                  <li><i class="fas fa-check"></i> Focus peaking and zebras</li>
+                  <li><i class="fas fa-check"></i> Waveforms and histograms</li>
+                  <li><i class="fas fa-check"></i> LUT preview support</li>
+                </ul>
+              </div>
+
+              <div class="equipment-card">
+                <h4><i class="fas fa-sun"></i> High Brightness</h4>
+                <p>1000+ nit displays for outdoor use.</p>
+                <ul>
+                  <li><i class="fas fa-check"></i> Visible in direct sunlight</li>
+                  <li><i class="fas fa-check"></i> Higher power consumption</li>
+                  <li><i class="fas fa-check"></i> Essential for exteriors</li>
+                </ul>
+              </div>
+
+              <div class="equipment-card">
+                <h4><i class="fas fa-record-vinyl"></i> Recording Monitors</h4>
+                <p>Monitor + recorder combo units.</p>
+                <ul>
+                  <li><i class="fas fa-check"></i> ProRes/RAW recording</li>
+                  <li><i class="fas fa-check"></i> Upgrade camera output</li>
+                  <li><i class="fas fa-check"></i> SSD storage built-in</li>
+                  <li><i class="fas fa-arrow-right"></i> Popular: Atomos, Blackmagic</li>
+                </ul>
+              </div>
+
+              <div class="equipment-card">
+                <h4><i class="fas fa-palette"></i> Reference Monitors</h4>
+                <p>Color-accurate displays for grading.</p>
+                <ul>
+                  <li><i class="fas fa-check"></i> Wide color gamut (DCI-P3)</li>
+                  <li><i class="fas fa-check"></i> Factory calibrated</li>
+                  <li><i class="fas fa-check"></i> HDR support</li>
+                  <li><i class="fas fa-check"></i> 3D LUT loading</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="info-box">
+              <i class="fas fa-info-circle"></i>
+              <div>
+                <h5>Key Monitor Features</h5>
+                <p>Look for: HDMI/SDI input, touchscreen controls, multiple mounting points (1/4"-20, ARRI), accurate color reproduction (Rec.709 minimum), and sunshade compatibility.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- POWER SECTION -->
+      <div class="section" id="power" data-level="intermediate">
+        <div class="section-header">
+          <div class="section-header-left">
+            <div class="section-icon"><i class="fas fa-battery-full"></i></div>
+            <div>
+              <h2>Power Solutions: Batteries & Management</h2>
+              <p>Keeping your gear running all day</p>
+            </div>
+          </div>
+          <div class="section-toggle"><i class="fas fa-chevron-down"></i></div>
+        </div>
+        <div class="section-content">
+          <div class="section-inner">
+            <div class="equipment-grid">
+              <div class="equipment-card">
+                <h4><i class="fas fa-battery-full"></i> Camera Batteries</h4>
+                <p>OEM and third-party options.</p>
+                <ul>
+                  <li><i class="fas fa-arrow-right"></i> OEM: Guaranteed compatibility</li>
+                  <li><i class="fas fa-arrow-right"></i> Third-party: Cost effective</li>
+                  <li><i class="fas fa-arrow-right"></i> Higher capacity options</li>
+                  <li><i class="fas fa-arrow-right"></i> Always carry 3-4 spares</li>
+                </ul>
+              </div>
+
+              <div class="equipment-card">
+                <h4><i class="fas fa-car-battery"></i> V-Mount / Gold Mount</h4>
+                <p>Professional high-capacity systems.</p>
+                <ul>
+                  <li><i class="fas fa-check"></i> 90-150+ Wh capacity</li>
+                  <li><i class="fas fa-check"></i> D-tap outputs for accessories</li>
+                  <li><i class="fas fa-check"></i> Hot-swappable on plates</li>
+                  <li><i class="fas fa-check"></i> Powers camera + accessories</li>
+                </ul>
+              </div>
+
+              <div class="equipment-card">
+                <h4><i class="fas fa-plug"></i> NP-F Series</h4>
+                <p>Popular prosumer standard.</p>
+                <ul>
+                  <li><i class="fas fa-arrow-right"></i> NP-F550: 2200mAh (monitors)</li>
+                  <li><i class="fas fa-arrow-right"></i> NP-F750: 4400mAh (mid)</li>
+                  <li><i class="fas fa-arrow-right"></i> NP-F970: 6600mAh+ (full day)</li>
+                  <li><i class="fas fa-arrow-right"></i> Universal compatibility</li>
+                </ul>
+              </div>
+
+              <div class="equipment-card">
+                <h4><i class="fas fa-charging-station"></i> Power Stations</h4>
+                <p>Portable AC power on location.</p>
+                <ul>
+                  <li><i class="fas fa-check"></i> AC outlets for any gear</li>
+                  <li><i class="fas fa-check"></i> USB-C PD charging</li>
+                  <li><i class="fas fa-check"></i> Solar charging capable</li>
+                  <li><i class="fas fa-check"></i> Powers lights and laptops</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="info-box tip-box">
+              <i class="fas fa-lightbulb"></i>
+              <div>
+                <h5>Battery Life Planning</h5>
+                <p>Plan for 3x the batteries you think you need. Cold weather reduces capacity by 20-50%. Always charge the night before. Label batteries with capacity/age.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ACCESSORIES SECTION -->
+      <div class="section" id="accessories" data-level="beginner">
+        <div class="section-header">
+          <div class="section-header-left">
+            <div class="section-icon"><i class="fas fa-tools"></i></div>
+            <div>
+              <h2>Accessories: Essential Add-ons</h2>
+              <p>The extras that make a professional difference</p>
+            </div>
+          </div>
+          <div class="section-toggle"><i class="fas fa-chevron-down"></i></div>
+        </div>
+        <div class="section-content">
+          <div class="section-inner">
+            <div class="equipment-grid">
+              <div class="equipment-card">
+                <h4><i class="fas fa-adjust"></i> Lens Filters</h4>
+                <ul>
+                  <li><i class="fas fa-arrow-right"></i> ND (Neutral Density): Exposure control</li>
+                  <li><i class="fas fa-arrow-right"></i> Variable ND: Adjustable stops</li>
+                  <li><i class="fas fa-arrow-right"></i> Polarizer: Reduce reflections</li>
+                  <li><i class="fas fa-arrow-right"></i> UV/Clear: Lens protection</li>
+                  <li><i class="fas fa-arrow-right"></i> Mist/Pro-Mist: Soften highlights</li>
+                </ul>
+              </div>
+
+              <div class="equipment-card">
+                <h4><i class="fas fa-box"></i> Cages & Rigs</h4>
+                <ul>
+                  <li><i class="fas fa-arrow-right"></i> Camera cages: Mounting points</li>
+                  <li><i class="fas fa-arrow-right"></i> Top handles: Easy carrying</li>
+                  <li><i class="fas fa-arrow-right"></i> Side handles: Stability</li>
+                  <li><i class="fas fa-arrow-right"></i> NATO rails: Quick release</li>
+                </ul>
+              </div>
+
+              <div class="equipment-card">
+                <h4><i class="fas fa-crosshairs"></i> Follow Focus</h4>
+                <ul>
+                  <li><i class="fas fa-arrow-right"></i> Manual: Geared systems</li>
+                  <li><i class="fas fa-arrow-right"></i> Wireless: Remote control</li>
+                  <li><i class="fas fa-arrow-right"></i> Focus marks for repeatability</li>
+                  <li><i class="fas fa-arrow-right"></i> Essential for cinema lenses</li>
+                </ul>
+              </div>
+
+              <div class="equipment-card">
+                <h4><i class="fas fa-suitcase"></i> Cases & Bags</h4>
+                <ul>
+                  <li><i class="fas fa-arrow-right"></i> Hard cases: Maximum protection</li>
+                  <li><i class="fas fa-arrow-right"></i> Backpacks: Mobile shooting</li>
+                  <li><i class="fas fa-arrow-right"></i> Rolling cases: Heavy gear</li>
+                  <li><i class="fas fa-arrow-right"></i> Lens pouches: Quick access</li>
+                </ul>
+              </div>
+
+              <div class="equipment-card">
+                <h4><i class="fas fa-wifi"></i> Wireless Video</h4>
+                <ul>
+                  <li><i class="fas fa-arrow-right"></i> HDMI/SDI transmission</li>
+                  <li><i class="fas fa-arrow-right"></i> Director monitoring</li>
+                  <li><i class="fas fa-arrow-right"></i> Multi-camera switching</li>
+                  <li><i class="fas fa-arrow-right"></i> Low latency options</li>
+                </ul>
+              </div>
+
+              <div class="equipment-card">
+                <h4><i class="fas fa-clapperboard"></i> Production Tools</h4>
+                <ul>
+                  <li><i class="fas fa-arrow-right"></i> Clapperboard/Slate: Sync</li>
+                  <li><i class="fas fa-arrow-right"></i> Gray card: White balance</li>
+                  <li><i class="fas fa-arrow-right"></i> Color chart: Color accuracy</li>
+                  <li><i class="fas fa-arrow-right"></i> Gaffer tape: Everything</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- STREAMING SECTION -->
+      <div class="section" id="streaming" data-level="intermediate">
+        <div class="section-header">
+          <div class="section-header-left">
+            <div class="section-icon"><i class="fas fa-broadcast-tower"></i></div>
+            <div>
+              <h2>Streaming & Live Production</h2>
+              <p>Equipment for live content and broadcasts</p>
+            </div>
+          </div>
+          <div class="section-toggle"><i class="fas fa-chevron-down"></i></div>
+        </div>
+        <div class="section-content">
+          <div class="section-inner">
+            <div class="equipment-grid">
+              <div class="equipment-card">
+                <h4><i class="fas fa-video"></i> Capture Cards</h4>
+                <p>Convert camera signal for computer.</p>
+                <ul>
+                  <li><i class="fas fa-check"></i> HDMI/SDI input</li>
+                  <li><i class="fas fa-check"></i> USB-C output to computer</li>
+                  <li><i class="fas fa-check"></i> Use any camera as webcam</li>
+                  <li><i class="fas fa-arrow-right"></i> Popular: Elgato, Blackmagic</li>
+                </ul>
+              </div>
+
+              <div class="equipment-card">
+                <h4><i class="fas fa-th-large"></i> Video Switchers</h4>
+                <p>Multi-camera live production.</p>
+                <ul>
+                  <li><i class="fas fa-check"></i> Multiple input sources</li>
+                  <li><i class="fas fa-check"></i> Real-time switching</li>
+                  <li><i class="fas fa-check"></i> Graphics overlay</li>
+                  <li><i class="fas fa-check"></i> Picture-in-picture</li>
+                </ul>
+              </div>
+
+              <div class="equipment-card">
+                <h4><i class="fas fa-server"></i> Streaming Encoders</h4>
+                <p>Dedicated hardware streaming.</p>
+                <ul>
+                  <li><i class="fas fa-check"></i> No computer needed</li>
+                  <li><i class="fas fa-check"></i> Bonded cellular streaming</li>
+                  <li><i class="fas fa-check"></i> Remote production</li>
+                  <li><i class="fas fa-check"></i> Multi-platform simultaneous</li>
+                </ul>
+              </div>
+
+              <div class="equipment-card">
+                <h4><i class="fas fa-keyboard"></i> Stream Decks</h4>
+                <p>Programmable control surfaces.</p>
+                <ul>
+                  <li><i class="fas fa-check"></i> One-touch scene switching</li>
+                  <li><i class="fas fa-check"></i> Sound effects triggers</li>
+                  <li><i class="fas fa-check"></i> Software shortcuts</li>
+                  <li><i class="fas fa-check"></i> Custom icons/labels</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- INTERACTIVE TOOLS -->
+      
+      <!-- BUDGET CALCULATOR -->
+      <div class="tool-container" id="budget-calc" data-level="tools">
+        <h3><i class="fas fa-calculator"></i> Budget Calculator</h3>
+        <p style="color: var(--text-muted); margin-bottom: 1.5rem;">Select equipment to calculate your total kit cost</p>
+        
+        <div class="budget-section">
+          <h4>📷 Camera Body</h4>
+          <div class="budget-items">
+            <div class="budget-item">
+              <input type="checkbox" id="cam1" data-price="1500" class="budget-checkbox">
+              <label for="cam1">Entry Mirrorless (Sony a6400, Canon M50)</label>
+              <span class="price">$1,500</span>
+            </div>
+            <div class="budget-item">
+              <input type="checkbox" id="cam2" data-price="2500" class="budget-checkbox">
+              <label for="cam2">Mid-Range Full Frame (Sony A7III, Canon R6)</label>
+              <span class="price">$2,500</span>
+            </div>
+            <div class="budget-item">
+              <input type="checkbox" id="cam3" data-price="4000" class="budget-checkbox">
+              <label for="cam3">Pro Mirrorless (Sony A7SIII, Canon R5)</label>
+              <span class="price">$4,000</span>
+            </div>
+            <div class="budget-item">
+              <input type="checkbox" id="cam4" data-price="6000" class="budget-checkbox">
+              <label for="cam4">Cinema Camera (BMPCC 6K, Sony FX6)</label>
+              <span class="price">$6,000</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="budget-section">
+          <h4>🔭 Lenses</h4>
+          <div class="budget-items">
+            <div class="budget-item">
+              <input type="checkbox" id="lens1" data-price="200" class="budget-checkbox">
+              <label for="lens1">50mm f/1.8 Prime</label>
+              <span class="price">$200</span>
+            </div>
+            <div class="budget-item">
+              <input type="checkbox" id="lens2" data-price="600" class="budget-checkbox">
+              <label for="lens2">24-70mm f/4 Zoom</label>
+              <span class="price">$600</span>
+            </div>
+            <div class="budget-item">
+              <input type="checkbox" id="lens3" data-price="1200" class="budget-checkbox">
+              <label for="lens3">24-70mm f/2.8 Pro Zoom</label>
+              <span class="price">$1,200</span>
+            </div>
+            <div class="budget-item">
+              <input type="checkbox" id="lens4" data-price="1400" class="budget-checkbox">
+              <label for="lens4">70-200mm f/2.8 Telephoto</label>
+              <span class="price">$1,400</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="budget-section">
+          <h4>🎤 Audio</h4>
+          <div class="budget-items">
+            <div class="budget-item">
+              <input type="checkbox" id="audio1" data-price="100" class="budget-checkbox">
+              <label for="audio1">On-Camera Shotgun Mic (Rode VideoMicro)</label>
+              <span class="price">$100</span>
+            </div>
+            <div class="budget-item">
+              <input type="checkbox" id="audio2" data-price="300" class="budget-checkbox">
+              <label for="audio2">Wireless Lav System (Rode Wireless GO II)</label>
+              <span class="price">$300</span>
+            </div>
+            <div class="budget-item">
+              <input type="checkbox" id="audio3" data-price="400" class="budget-checkbox">
+              <label for="audio3">Pro Shotgun (Rode NTG3, Sennheiser)</label>
+              <span class="price">$400</span>
+            </div>
+            <div class="budget-item">
+              <input type="checkbox" id="audio4" data-price="350" class="budget-checkbox">
+              <label for="audio4">Field Recorder (Zoom H5/H6)</label>
+              <span class="price">$350</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="budget-section">
+          <h4>💡 Lighting</h4>
+          <div class="budget-items">
+            <div class="budget-item">
+              <input type="checkbox" id="light1" data-price="50" class="budget-checkbox">
+              <label for="light1">LED Panel Basic (Neewer/Godox)</label>
+              <span class="price">$50</span>
+            </div>
+            <div class="budget-item">
+              <input type="checkbox" id="light2" data-price="200" class="budget-checkbox">
+              <label for="light2">3-Point Lighting Kit</label>
+              <span class="price">$200</span>
+            </div>
+            <div class="budget-item">
+              <input type="checkbox" id="light3" data-price="500" class="budget-checkbox">
+              <label for="light3">COB Light (Aputure 60d/120d)</label>
+              <span class="price">$500</span>
+            </div>
+            <div class="budget-item">
+              <input type="checkbox" id="light4" data-price="150" class="budget-checkbox">
+              <label for="light4">RGB Tube Light (Nanlite/Godox)</label>
+              <span class="price">$150</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="budget-section">
+          <h4>🎚️ Support & Stabilization</h4>
+          <div class="budget-items">
+            <div class="budget-item">
+              <input type="checkbox" id="support1" data-price="150" class="budget-checkbox">
+              <label for="support1">Video Tripod (Fluid Head)</label>
+              <span class="price">$150</span>
+            </div>
+            <div class="budget-item">
+              <input type="checkbox" id="support2" data-price="350" class="budget-checkbox">
+              <label for="support2">3-Axis Gimbal (DJI RS3/Zhiyun)</label>
+              <span class="price">$350</span>
+            </div>
+            <div class="budget-item">
+              <input type="checkbox" id="support3" data-price="200" class="budget-checkbox">
+              <label for="support3">Slider (60cm motorized)</label>
+              <span class="price">$200</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="budget-section">
+          <h4>📦 Accessories</h4>
+          <div class="budget-items">
+            <div class="budget-item">
+              <input type="checkbox" id="acc1" data-price="100" class="budget-checkbox">
+              <label for="acc1">ND Filter Set</label>
+              <span class="price">$100</span>
+            </div>
+            <div class="budget-item">
+              <input type="checkbox" id="acc2" data-price="150" class="budget-checkbox">
+              <label for="acc2">Memory Cards (2x 128GB V60)</label>
+              <span class="price">$150</span>
+            </div>
+            <div class="budget-item">
+              <input type="checkbox" id="acc3" data-price="200" class="budget-checkbox">
+              <label for="acc3">Extra Batteries + Charger</label>
+              <span class="price">$200</span>
+            </div>
+            <div class="budget-item">
+              <input type="checkbox" id="acc4" data-price="300" class="budget-checkbox">
+              <label for="acc4">On-Camera Monitor (5" HDMI)</label>
+              <span class="price">$300</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="budget-total">
+          <span>Estimated Total</span>
+          <strong id="totalBudget">$0</strong>
+        </div>
+      </div>
+
+      <!-- EQUIPMENT CHECKLIST -->
+      <div class="tool-container" id="checklist" data-level="tools">
+        <h3><i class="fas fa-check-square"></i> Shoot Day Checklist</h3>
+        <p style="color: var(--text-muted); margin-bottom: 1.5rem;">Check off items as you pack. Progress saves locally.</p>
+
+        <div class="checklist-category">
+          <h4><i class="fas fa-camera"></i> Camera Department</h4>
+          <div class="checklist-items">
+            <div class="checklist-item"><input type="checkbox" class="checklist-check"><label>Camera body</label></div>
+            <div class="checklist-item"><input type="checkbox" class="checklist-check"><label>Lenses (all needed)</label></div>
+            <div class="checklist-item"><input type="checkbox" class="checklist-check"><label>Memory cards (formatted)</label></div>
+            <div class="checklist-item"><input type="checkbox" class="checklist-check"><label>Batteries (charged)</label></div>
+            <div class="checklist-item"><input type="checkbox" class="checklist-check"><label>Battery charger</label></div>
+            <div class="checklist-item"><input type="checkbox" class="checklist-check"><label>Lens filters</label></div>
+            <div class="checklist-item"><input type="checkbox" class="checklist-check"><label>Lens cleaning kit</label></div>
+            <div class="checklist-item"><input type="checkbox" class="checklist-check"><label>External monitor</label></div>
+          </div>
+        </div>
+
+        <div class="checklist-category">
+          <h4><i class="fas fa-microphone"></i> Audio Department</h4>
+          <div class="checklist-items">
+            <div class="checklist-item"><input type="checkbox" class="checklist-check"><label>Shotgun mic</label></div>
+            <div class="checklist-item"><input type="checkbox" class="checklist-check"><label>Wireless lavs</label></div>
+            <div class="checklist-item"><input type="checkbox" class="checklist-check"><label>Audio recorder</label></div>
+            <div class="checklist-item"><input type="checkbox" class="checklist-check"><label>Headphones</label></div>
+            <div class="checklist-item"><input type="checkbox" class="checklist-check"><label>Boom pole</label></div>
+            <div class="checklist-item"><input type="checkbox" class="checklist-check"><label>Windscreens</label></div>
+            <div class="checklist-item"><input type="checkbox" class="checklist-check"><label>XLR cables</label></div>
+            <div class="checklist-item"><input type="checkbox" class="checklist-check"><label>Audio batteries</label></div>
+          </div>
+        </div>
+
+        <div class="checklist-category">
+          <h4><i class="fas fa-lightbulb"></i> Lighting Department</h4>
+          <div class="checklist-items">
+            <div class="checklist-item"><input type="checkbox" class="checklist-check"><label>Key light</label></div>
+            <div class="checklist-item"><input type="checkbox" class="checklist-check"><label>Fill light</label></div>
+            <div class="checklist-item"><input type="checkbox" class="checklist-check"><label>Back/rim light</label></div>
+            <div class="checklist-item"><input type="checkbox" class="checklist-check"><label>Light stands</label></div>
+            <div class="checklist-item"><input type="checkbox" class="checklist-check"><label>Softboxes/modifiers</label></div>
+            <div class="checklist-item"><input type="checkbox" class="checklist-check"><label>Reflector</label></div>
+            <div class="checklist-item"><input type="checkbox" class="checklist-check"><label>Extension cords</label></div>
+            <div class="checklist-item"><input type="checkbox" class="checklist-check"><label>Gels</label></div>
+          </div>
+        </div>
+
+        <div class="checklist-category">
+          <h4><i class="fas fa-arrows-alt"></i> Support & Grip</h4>
+          <div class="checklist-items">
+            <div class="checklist-item"><input type="checkbox" class="checklist-check"><label>Tripod</label></div>
+            <div class="checklist-item"><input type="checkbox" class="checklist-check"><label>Gimbal</label></div>
+            <div class="checklist-item"><input type="checkbox" class="checklist-check"><label>Slider</label></div>
+            <div class="checklist-item"><input type="checkbox" class="checklist-check"><label>Quick release plates</label></div>
+            <div class="checklist-item"><input type="checkbox" class="checklist-check"><label>Sandbags</label></div>
+            <div class="checklist-item"><input type="checkbox" class="checklist-check"><label>C-stands</label></div>
+          </div>
+        </div>
+
+        <div class="checklist-category">
+          <h4><i class="fas fa-toolbox"></i> Essentials</h4>
+          <div class="checklist-items">
+            <div class="checklist-item"><input type="checkbox" class="checklist-check"><label>Gaffer tape</label></div>
+            <div class="checklist-item"><input type="checkbox" class="checklist-check"><label>Multi-tool</label></div>
+            <div class="checklist-item"><input type="checkbox" class="checklist-check"><label>Gray card</label></div>
+            <div class="checklist-item"><input type="checkbox" class="checklist-check"><label>Clapperboard</label></div>
+            <div class="checklist-item"><input type="checkbox" class="checklist-check"><label>Power strips</label></div>
+            <div class="checklist-item"><input type="checkbox" class="checklist-check"><label>Laptop + drives</label></div>
+          </div>
+        </div>
+
+        <button class="btn btn-secondary" onclick="clearChecklist()" style="margin-top: 1rem;">
+          <i class="fas fa-redo"></i> Reset Checklist
+        </button>
+      </div>
+
+      <!-- KNOWLEDGE QUIZ -->
+      <div class="tool-container" id="quiz" data-level="tools">
+        <h3><i class="fas fa-question-circle"></i> Knowledge Quiz</h3>
+        <p style="color: var(--text-muted); margin-bottom: 1.5rem;">Test your video equipment knowledge</p>
+
+        <div id="quizContainer">
+          <div class="quiz-question" data-question="1">
+            <h4>1. What does the "180° shutter rule" recommend for 24fps footage?</h4>
+            <div class="quiz-options">
+              <div class="quiz-option" data-answer="a"><span class="option-letter">A</span> 1/24 second shutter speed</div>
+              <div class="quiz-option" data-answer="b" data-correct="true"><span class="option-letter">B</span> 1/48 or 1/50 second shutter speed</div>
+              <div class="quiz-option" data-answer="c"><span class="option-letter">C</span> 1/100 second shutter speed</div>
+              <div class="quiz-option" data-answer="d"><span class="option-letter">D</span> 1/180 second shutter speed</div>
+            </div>
+          </div>
+
+          <div class="quiz-question" data-question="2">
+            <h4>2. What color temperature is standard daylight?</h4>
+            <div class="quiz-options">
+              <div class="quiz-option" data-answer="a"><span class="option-letter">A</span> 3200K</div>
+              <div class="quiz-option" data-answer="b"><span class="option-letter">B</span> 4500K</div>
+              <div class="quiz-option" data-answer="c" data-correct="true"><span class="option-letter">C</span> 5600K</div>
+              <div class="quiz-option" data-answer="d"><span class="option-letter">D</span> 7500K</div>
+            </div>
+          </div>
+
+          <div class="quiz-question" data-question="3">
+            <h4>3. What is the crop factor of an APS-C sensor?</h4>
+            <div class="quiz-options">
+              <div class="quiz-option" data-answer="a"><span class="option-letter">A</span> 1.0x</div>
+              <div class="quiz-option" data-answer="b" data-correct="true"><span class="option-letter">B</span> 1.5-1.6x</div>
+              <div class="quiz-option" data-answer="c"><span class="option-letter">C</span> 2.0x</div>
+              <div class="quiz-option" data-answer="d"><span class="option-letter">D</span> 2.7x</div>
+            </div>
+          </div>
+
+          <div class="quiz-question" data-question="4">
+            <h4>4. Which microphone type is best for on-camera dialogue recording?</h4>
+            <div class="quiz-options">
+              <div class="quiz-option" data-answer="a"><span class="option-letter">A</span> Omnidirectional condenser</div>
+              <div class="quiz-option" data-answer="b" data-correct="true"><span class="option-letter">B</span> Supercardioid shotgun</div>
+              <div class="quiz-option" data-answer="c"><span class="option-letter">C</span> Figure-8 ribbon</div>
+              <div class="quiz-option" data-answer="d"><span class="option-letter">D</span> Dynamic handheld</div>
+            </div>
+          </div>
+
+          <div class="quiz-question" data-question="5">
+            <h4>5. What does a lower f-stop number indicate?</h4>
+            <div class="quiz-options">
+              <div class="quiz-option" data-answer="a" data-correct="true"><span class="option-letter">A</span> Wider aperture, shallower depth of field</div>
+              <div class="quiz-option" data-answer="b"><span class="option-letter">B</span> Narrower aperture, deeper depth of field</div>
+              <div class="quiz-option" data-answer="c"><span class="option-letter">C</span> Faster shutter speed</div>
+              <div class="quiz-option" data-answer="d"><span class="option-letter">D</span> Higher ISO sensitivity</div>
+            </div>
+          </div>
+        </div>
+
+        <div id="quizResults" style="display: none; margin-top: 1.5rem;">
+          <div class="info-box">
+            <i class="fas fa-trophy"></i>
+            <div>
+              <h5>Quiz Complete!</h5>
+              <p>You scored <strong id="quizScore">0</strong> out of 5 correct.</p>
+            </div>
+          </div>
+        </div>
+
+        <button class="btn btn-primary" id="submitQuiz" style="margin-top: 1rem;">
+          <i class="fas fa-check"></i> Submit Answers
+        </button>
+        <button class="btn btn-secondary" id="resetQuiz" style="margin-top: 1rem; display: none;">
+          <i class="fas fa-redo"></i> Try Again
+        </button>
+      </div>
+
+      <!-- GLOSSARY -->
+      <div class="tool-container" id="glossary" data-level="tools">
+        <h3><i class="fas fa-book"></i> Video Terminology Glossary</h3>
+        <p style="color: var(--text-muted); margin-bottom: 1.5rem;">Quick reference for common terms</p>
+
+        <div class="glossary-grid">
+          <div class="glossary-item">
+            <dt>Aperture</dt>
+            <dd>The opening in a lens that controls how much light enters the camera. Measured in f-stops.</dd>
+          </div>
+          <div class="glossary-item">
+            <dt>Bit Depth</dt>
+            <dd>The amount of color information recorded per pixel. 8-bit = 16.7M colors, 10-bit = 1 billion+ colors.</dd>
+          </div>
+          <div class="glossary-item">
+            <dt>Bitrate</dt>
+            <dd>The amount of data recorded per second of video, typically measured in Mbps (megabits per second).</dd>
+          </div>
+          <div class="glossary-item">
+            <dt>Bokeh</dt>
+            <dd>The aesthetic quality of out-of-focus areas in an image, especially point light sources.</dd>
+          </div>
+          <div class="glossary-item">
+            <dt>Codec</dt>
+            <dd>Software for compressing and decompressing video files. Common codecs: H.264, H.265, ProRes.</dd>
+          </div>
+          <div class="glossary-item">
+            <dt>Dynamic Range</dt>
+            <dd>The range between the darkest and brightest tones a camera can capture, measured in stops.</dd>
+          </div>
+          <div class="glossary-item">
+            <dt>Frame Rate</dt>
+            <dd>The number of individual frames captured per second. 24fps = cinematic, 60fps = smooth/slow-mo.</dd>
+          </div>
+          <div class="glossary-item">
+            <dt>ISO</dt>
+            <dd>The camera sensor's sensitivity to light. Higher ISO = brighter image but more noise.</dd>
+          </div>
+          <div class="glossary-item">
+            <dt>LUT (Look-Up Table)</dt>
+            <dd>A preset color transformation that maps input colors to output colors for color grading.</dd>
+          </div>
+          <div class="glossary-item">
+            <dt>ND Filter</dt>
+            <dd>Neutral Density filter that reduces light entering the lens without affecting color.</dd>
+          </div>
+          <div class="glossary-item">
+            <dt>Phantom Power</dt>
+            <dd>48V DC power supplied through XLR cables to power condenser microphones.</dd>
+          </div>
+          <div class="glossary-item">
+            <dt>Rolling Shutter</dt>
+            <dd>Artifact where fast-moving objects appear skewed because sensor reads line-by-line, not all at once.</dd>
+          </div>
+        </div>
+      </div>
+
+    </main>
+  </div>
+
+  <script>
+    // Accordion functionality
+    document.querySelectorAll('.section-header').forEach(header => {
+      header.addEventListener('click', () => {
+        const section = header.parentElement;
+        section.classList.toggle('open');
+        updateProgress();
+      });
+    });
+
+    // Inner tabs functionality
+    document.querySelectorAll('.inner-tabs').forEach(tabContainer => {
+      const tabs = tabContainer.querySelectorAll('.inner-tab');
+      const section = tabContainer.closest('.section-inner');
+      
+      tabs.forEach(tab => {
+        tab.addEventListener('click', () => {
+          tabs.forEach(t => t.classList.remove('active'));
+          tab.classList.add('active');
+          
+          const tabContents = section.querySelectorAll('.tab-content');
+          tabContents.forEach(content => content.classList.remove('active'));
+          
+          const targetTab = tab.getAttribute('data-tab');
+          document.getElementById(targetTab).classList.add('active');
+        });
+      });
+    });
+
+    // Search functionality
+    const searchInput = document.getElementById('searchInput');
+    searchInput.addEventListener('input', (e) => {
+      const query = e.target.value.toLowerCase();
+      const sections = document.querySelectorAll('.section, .tool-container');
+      
+      sections.forEach(section => {
+        const text = section.textContent.toLowerCase();
+        if (query === '' || text.includes(query)) {
+          section.style.display = '';
+        } else {
+          section.style.display = 'none';
+        }
+      });
+    });
+
+    // Nav filter tabs
+    document.querySelectorAll('.nav-tab').forEach(tab => {
+      tab.addEventListener('click', () => {
+        document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+        tab.classList.add('active');
+        
+        const filter = tab.getAttribute('data-filter');
+        const items = document.querySelectorAll('.section, .tool-container');
+        
+        items.forEach(item => {
+          if (filter === 'all') {
+            item.style.display = '';
+          } else {
+            const level = item.getAttribute('data-level');
+            item.style.display = (level === filter) ? '' : 'none';
+          }
+        });
+      });
+    });
+
+    // Sidebar navigation
+    document.querySelectorAll('.sidebar-nav a').forEach(link => {
+      link.addEventListener('click', (e) => {
+        e.preventDefault();
+        const targetId = link.getAttribute('href').slice(1);
+        const target = document.getElementById(targetId);
+        
+        if (target) {
+          // Open section if collapsed
+          if (target.classList.contains('section') && !target.classList.contains('open')) {
+            target.classList.add('open');
+          }
+          
+          // Scroll to target
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          
+          // Update active state
+          document.querySelectorAll('.sidebar-nav a').forEach(a => a.classList.remove('active'));
+          link.classList.add('active');
+        }
+      });
+    });
+
+    // Budget Calculator
+    const budgetCheckboxes = document.querySelectorAll('.budget-checkbox');
+    const totalBudget = document.getElementById('totalBudget');
+
+    function updateBudget() {
+      let total = 0;
+      budgetCheckboxes.forEach(checkbox => {
+        if (checkbox.checked) {
+          total += parseInt(checkbox.getAttribute('data-price'));
+        }
+      });
+      totalBudget.textContent = '$' + total.toLocaleString();
+    }
+
+    budgetCheckboxes.forEach(checkbox => {
+      checkbox.addEventListener('change', updateBudget);
+    });
+
+    // Checklist with local storage
+    const checklistItems = document.querySelectorAll('.checklist-check');
+    
+    function loadChecklist() {
+      const saved = localStorage.getItem('videoEquipmentChecklist');
+      if (saved) {
+        const checkedItems = JSON.parse(saved);
+        checklistItems.forEach((item, index) => {
+          item.checked = checkedItems[index] || false;
+          updateChecklistItemStyle(item);
+        });
+      }
+      updateProgress();
+    }
+
+    function saveChecklist() {
+      const checkedItems = Array.from(checklistItems).map(item => item.checked);
+      localStorage.setItem('videoEquipmentChecklist', JSON.stringify(checkedItems));
+      updateProgress();
+    }
+
+    function updateChecklistItemStyle(checkbox) {
+      const parent = checkbox.closest('.checklist-item');
+      if (checkbox.checked) {
+        parent.classList.add('checked');
+      } else {
+        parent.classList.remove('checked');
+      }
+    }
+
+    checklistItems.forEach(item => {
+      item.addEventListener('change', () => {
+        updateChecklistItemStyle(item);
+        saveChecklist();
+      });
+    });
+
+    function clearChecklist() {
+      checklistItems.forEach(item => {
+        item.checked = false;
+        updateChecklistItemStyle(item);
+      });
+      saveChecklist();
+    }
+
+    // Progress tracking
+    function updateProgress() {
+      const totalSections = document.querySelectorAll('.section').length;
+      const openSections = document.querySelectorAll('.section.open').length;
+      const checkedItems = document.querySelectorAll('.checklist-check:checked').length;
+      const totalItems = checklistItems.length;
+      
+      // Combine section progress and checklist progress
+      const sectionProgress = (openSections / totalSections) * 50;
+      const checklistProgress = (checkedItems / totalItems) * 50;
+      const totalProgress = Math.round(sectionProgress + checklistProgress);
+      
+      document.getElementById('progressPercent').textContent = totalProgress + '%';
+      document.getElementById('progressFill').style.width = totalProgress + '%';
+    }
+
+    // Quiz functionality
+    const quizOptions = document.querySelectorAll('.quiz-option');
+    const submitQuizBtn = document.getElementById('submitQuiz');
+    const resetQuizBtn = document.getElementById('resetQuiz');
+    const quizResults = document.getElementById('quizResults');
+    const quizScore = document.getElementById('quizScore');
+
+    quizOptions.forEach(option => {
+      option.addEventListener('click', () => {
+        const question = option.closest('.quiz-question');
+        const options = question.querySelectorAll('.quiz-option');
+        options.forEach(opt => opt.classList.remove('selected'));
+        option.classList.add('selected');
+      });
+    });
+
+    submitQuizBtn.addEventListener('click', () => {
+      let score = 0;
+      const questions = document.querySelectorAll('.quiz-question');
+      
+      questions.forEach(question => {
+        const selected = question.querySelector('.quiz-option.selected');
+        const correct = question.querySelector('.quiz-option[data-correct="true"]');
+        
+        if (selected) {
+          if (selected === correct) {
+            selected.classList.add('correct');
+            score++;
+          } else {
+            selected.classList.add('incorrect');
+            correct.classList.add('correct');
+          }
+        } else if (correct) {
+          correct.classList.add('correct');
+        }
+      });
+
+      quizScore.textContent = score;
+      quizResults.style.display = 'block';
+      submitQuizBtn.style.display = 'none';
+      resetQuizBtn.style.display = 'inline-flex';
+      
+      // Disable further clicking
+      quizOptions.forEach(opt => opt.style.pointerEvents = 'none');
+    });
+
+    resetQuizBtn.addEventListener('click', () => {
+      quizOptions.forEach(opt => {
+        opt.classList.remove('selected', 'correct', 'incorrect');
+        opt.style.pointerEvents = 'auto';
+      });
+      quizResults.style.display = 'none';
+      submitQuizBtn.style.display = 'inline-flex';
+      resetQuizBtn.style.display = 'none';
+    });
+
+    // Initialize
+    loadChecklist();
+    updateProgress();
+
+    // Smooth scroll for anchor links
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function(e) {
+        e.preventDefault();
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+          target.scrollIntoView({ behavior: 'smooth' });
+        }
+      });
+    });
+  </script>
+</body>
+</html>
